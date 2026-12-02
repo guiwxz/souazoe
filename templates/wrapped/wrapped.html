@@ -48,6 +48,15 @@ body{background:#000;font-family:P,sans-serif;-webkit-font-smoothing:antialiased
 .top small{display:block;font-family:C;font-weight:700;font-size:56px;letter-spacing:0;margin-top:6px}
 .ink .top small{color:var(--lilac)} .cr .top small{color:var(--pink)}
 
+/* Story 5: lista compacta + duas polaroides */
+.mini4 li{padding:14px 0;border-bottom-width:3px}
+.mini4 b{font-size:78px;width:70px}
+.mini4 span{font-size:60px}
+.pol{position:absolute;width:440px;background:#fff;padding:18px 18px 0;transform:rotate(var(--r));z-index:2;
+  box-shadow:12px 12px 0 var(--pink)}
+.pol img{display:block;width:100%;height:540px;object-fit:cover}
+.pol figcaption{height:78px;display:flex;align-items:center;justify-content:center;font-family:C;font-weight:700;font-size:50px;color:var(--ink)}
+
 /* modelo para os seguidores */
 .campo{display:flex;flex-direction:column;gap:10px;margin-bottom:46px}
 .campo label{font-weight:800;font-size:42px;letter-spacing:.02em}
@@ -107,18 +116,23 @@ body{background:#000;font-family:P,sans-serif;-webkit-font-smoothing:antialiased
   </div>
 </section>
 
-<!-- 5 · HUMANOS -->
+<!-- 5 · HUMANOS (fotos da Paola @paoladsantos e da Miu, a gata dela, enviadas pela Isabela em 02/12) -->
 <section class="card ink">
-  <div class="faixa" style="background:var(--pink);top:1440px"></div>
+  <div class="faixa" style="background:var(--pink);top:1760px"></div>
   <div class="tag">Meus humanos mais ouvidos</div>
-  <div class="c" style="top:360px">
-    <ol class="top">
+  <div class="c" style="top:320px">
+    <ol class="top mini4">
       <li><b>1</b><span>Isabela</span></li>
       <li><b>2</b><span>Guilherme</span></li>
       <li><b>3</b><span>Gabi</span></li>
+      <li><b>4</b><span>Paola</span></li>
     </ol>
-    <div class="sub" style="margin-top:60px;color:var(--lilac)">Participação especial:</div>
-    <div class="lbl" style="font-size:88px;font-weight:800;margin-top:8px">uma cidade inteira.</div>
+  </div>
+  <figure class="pol" style="left:70px;top:800px;--r:-4deg"><img src="img/paola.jpg" alt="" style="object-position:50% 40%"><figcaption>o colo da Paola</figcaption></figure>
+  <figure class="pol" style="right:70px;top:830px;--r:3deg"><img src="img/miu.jpg" alt="" style="object-position:55% 45%"><figcaption>de olho na Miu</figcaption></figure>
+  <div class="c" style="top:1490px">
+    <div class="sub" style="color:var(--lilac)">Participação especial:</div>
+    <div class="lbl" style="font-size:80px;font-weight:800;margin-top:6px">uma cidade inteira.</div>
   </div>
 </section>
 
