@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Alerta de desaparecida: Nina</title>
+<!--
+  Template de alerta de animal desaparecido, na identidade da Zoe (sem o nome escrito):
+  paleta ink/lilás/rosa, Poppins ExtraBold, caixas retas como as legendas dos Reels e o nome à mão (Caveat).
+  O mesmo conteúdo sai em dois formatos: feed 1080x1350 (#feed) e Stories/TikTok 1080x1920 (clonado pelo script).
+  Caso Nina (perdidos/nina.png, print de um Story): no modelo do bola.html, a foto original no alto
+  (img/nina.jpg, feita pelo foto_nina.py: só a parte abaixo da caixa de texto da tutora, sem retoque).
+  A gata fica à direita, então a tag e o nome à mão vão para a parede à esquerda; o texto fica no
+  cobertor, abaixo das patas. O contato é o telefone da Flaviane (o mesmo do Story original).
+-->
+<style>
+@font-face{font-family:P;src:url(../fonts/Poppins-Medium.ttf);font-weight:500}
+@font-face{font-family:P;src:url(../fonts/Poppins-SemiBold.ttf);font-weight:600}
+@font-face{font-family:P;src:url(../fonts/Poppins-Bold.ttf);font-weight:700}
+@font-face{font-family:P;src:url(../fonts/Poppins-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:C;src:url(../fonts/Caveat.ttf);font-weight:400 700}
+
+:root{--ink:#17131F;--cream:#F6F1E9;--lilac:#B9A7F3;--pink:#EC4899}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;font-family:P,sans-serif;-webkit-font-smoothing:antialiased}
+
+/* feed: a foto começa acima do quadro (só piso some) e o fundo é ink onde ela acaba, sob o degradê */
+.card{width:1080px;height:1350px;position:relative;overflow:hidden;color:#fff;background:var(--ink);
+  --py:-50px;--top:48px;--bottom:60px;--fade:110px}
+/* Stories: faixa lilás em cima (sob a interface), foto a partir de 300 px, ink embaixo */
+.card.story{height:1920px;--py:260px;--top:200px;--bottom:210px;--fade:120px;
+  background:linear-gradient(180deg,transparent 0 700px,var(--ink) 700px),
+    radial-gradient(ellipse 80% 30% at 50% 10%,#C9BAF6 0%,var(--lilac) 100%)}
+
+.foto{position:absolute;left:0;top:var(--py);width:1080px}
+
+/* tag em destaque: caixa ink com a sombra rosa deslocada (como o "TCHAU, CARTAZ" do Reel 02) */
+.tag{position:absolute;top:var(--top);left:60px;z-index:3;background:var(--ink);color:#fff;
+  font-weight:800;font-size:46px;line-height:1.08;letter-spacing:.06em;text-transform:uppercase;padding:16px 26px 15px;
+  box-shadow:10px 10px 0 var(--pink);white-space:nowrap}
+.story .tag{font-size:52px;left:50%;transform:translateX(calc(-50% - 5px))}  /* centrada, contando a sombra */
+.story .tag br{display:none}
+
+/* nome à mão na parede, à esquerda da gata; contorno ink como o texto à mão do Reel 02 */
+.nome{position:absolute;z-index:4;font-family:C;font-weight:700;font-size:150px;line-height:1;
+  left:70px;top:205px;transform:rotate(-6deg);-webkit-text-stroke:10px var(--ink);paint-order:stroke fill;
+  text-shadow:0 4px 0 rgba(23,19,31,.5)}
+.story .nome{font-size:170px;top:450px}
+
+.txt{position:absolute;left:72px;right:72px;bottom:var(--bottom);z-index:3}
+/* degradê ink só atrás do texto, até o pé do card */
+.txt::before{content:"";position:absolute;z-index:-1;left:-72px;right:-72px;
+  top:calc(-1 * var(--fade));bottom:calc(-1 * var(--bottom));
+  background:linear-gradient(180deg,rgba(23,19,31,0),rgba(23,19,31,.6) calc(var(--fade) * .45),
+    rgba(23,19,31,.92) calc(var(--fade) * .8),var(--ink) var(--fade))}
+.h{font-weight:800;font-size:78px;line-height:1.02;letter-spacing:-.025em}
+.h em{font-style:normal;color:var(--lilac)}
+.story .h{font-size:82px}  /* "Sumiu no condomínio" numa linha só */
+.info{margin-top:26px;font-weight:600;font-size:34px;line-height:1.25;color:var(--cream)}
+.story .info{font-size:38px;margin-top:30px}
+.rot{margin-top:36px;font-weight:700;font-size:26px;letter-spacing:.14em;text-transform:uppercase;color:rgba(246,241,233,.7)}
+.story .rot{margin-top:52px}
+/* contato: um degrau abaixo do título (não compete com ele), ícone na altura do texto */
+.tel{margin-top:18px;display:inline-flex;align-items:center;gap:18px;background:var(--pink);
+  padding:14px 30px 14px 24px;font-weight:800;font-size:62px;line-height:1.1;letter-spacing:-.01em}
+.tel svg{width:1em;height:1em;flex:none;margin-top:-.04em}
+.story .tel{font-size:68px}
+</style>
+</head>
+<body>
+
+<section class="card" id="feed">
+  <img class="foto" src="img/nina.jpg" alt="">
+  <div class="tag">Gata <br>desaparecida</div>
+  <div class="nome">Nina</div>
+  <div class="txt">
+    <div class="h">Sumiu no condomínio<br><em>La Barra.</em></div>
+    <div class="info">Pode estar nas redondezas da Cidade Nova.</div>
+    <div class="rot">Viu ou tem notícia? Ligue já</div>
+    <div class="tel">
+      <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+      </svg>
+      <span>(54) 99628-8338</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Stories/TikTok: o mesmo card, com mais respiro em cima e embaixo (áreas da interface)
+  const story = document.getElementById('feed').cloneNode(true);
+  story.id = 'story';
+  story.classList.add('story');
+  document.body.append(story);
+</script>
+</body>
+</html>
