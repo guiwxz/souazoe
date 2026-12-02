@@ -145,6 +145,9 @@ templates/    # templates reutilizáveis na identidade da Zoe, sem o nome escrit
                   # 1º Story = abertura "Antes de mim, minha casa foi lar temporário de outros 6 cachorrinhos. Todos já foram adotados."
     fotos.py      # drive/lares temporários → img/1..6.jpg (corta o pé no Theodor; fundo do Heitor levemente desfocado com rembg; Mocca em 4:5)
     render.sh     # → saida/lar-temporario-1..7.png (1 = abertura) + o guia de marcações em saida/lar-temporario-legendas.txt
+  wrapped/        # "Zoe Wrapped 2026": 10 Stories 1080x1920 na onda das retrospectivas de fim de ano (sem marca/cores do Spotify),
+    wrapped.html  # um dado por tela em blocos ink/lilás/rosa/creme; 10º = modelo "O wrapped do meu pet" para os seguidores
+    render.sh     # → saida/wrapped-1..10.png (./render.sh wrapped) + saida/wrapped-legendas.txt (marcações e TikTok)
   etiqueta/       # etiqueta dos saquinhos de petisco (lembrancinha da comemoração da volta da Zoe na creche), 9 x 5 cm, tudo em mm
     index.html    # lilás com a Zoe recortada (sombra rosa), tag "Voltei pra casa!", agradecimento, comentário à mão e caixa ink
                   # com o QR code + @souazoe.pf; o #hash escolhe o modo: #png, #grafica (2 mm de sangria) ou #folha (A4)

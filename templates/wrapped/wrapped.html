@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Zoe Wrapped 2026 · Stories</title>
+<!--
+  "Zoe Wrapped 2026": Stories na onda da retrospectiva de fim de ano (números grandes, um dado por tela, blocos de cor),
+  SEM a marca nem as cores do Spotify: só a paleta da Zoe (ink, lilás, rosa, creme), Poppins + Caveat.
+  Só fatos: 6 dias (18 a 24/09), 2 km em 7 min (8h43–8h50, Reel 05), Instituto Menino Deus, os reencontros que passaram
+  pelo perfil (Bola, Bidi, Layde e Frida, confirmados pela Isabela em 02/12) e os números dos Insights de 02/12
+  (156.275 visualizações, 43.217 contas alcançadas; post mais visto = Reel "Os 6 dias da Zoe · Parte 1", 27 mil).
+  Último Story = modelo em branco "O wrapped do meu pet" para os seguidores preencherem e marcarem @souazoe.pf.
+  Render: ./render.sh wrapped → saida/wrapped-1..10.png. Tag em top 225; nada importante nos ~210 px do pé.
+-->
+<style>
+@font-face{font-family:P;src:url(../fonts/Poppins-Medium.ttf);font-weight:500}
+@font-face{font-family:P;src:url(../fonts/Poppins-SemiBold.ttf);font-weight:600}
+@font-face{font-family:P;src:url(../fonts/Poppins-Bold.ttf);font-weight:700}
+@font-face{font-family:P;src:url(../fonts/Poppins-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:C;src:url(../fonts/Caveat.ttf);font-weight:400 700}
+:root{--ink:#17131F;--cream:#F6F1E9;--lilac:#B9A7F3;--pink:#EC4899;--muted:#6E667A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;font-family:P,sans-serif;-webkit-font-smoothing:antialiased}
+.card{width:1080px;height:1920px;position:relative;overflow:hidden;color:var(--ink);background:var(--cream)}
+.ink{background:var(--ink);color:var(--cream)} .lil{background:var(--lilac)} .pk{background:var(--pink);color:#fff}
+
+/* formas soltas no fundo, no espírito das retrospectivas */
+.blob{position:absolute;border-radius:50%;z-index:0}
+.faixa{position:absolute;left:-120px;right:-120px;height:150px;transform:rotate(-8deg);z-index:0}
+
+.tag{position:absolute;top:225px;left:84px;z-index:3;font-weight:800;font-size:34px;letter-spacing:.14em;text-transform:uppercase}
+.tag::before{content:"";display:inline-block;width:22px;height:22px;border-radius:50%;background:currentColor;margin-right:16px;vertical-align:-2px}
+.ink .tag{color:var(--lilac)} .pk .tag{color:var(--ink)}
+.c{position:absolute;left:84px;right:84px;z-index:2}
+.lbl{font-weight:700;font-size:56px;line-height:1.1;letter-spacing:-.01em}
+.big{font-weight:800;letter-spacing:-.06em;line-height:.82}
+.sub{font-weight:600;font-size:46px;line-height:1.2}
+.hand{font-family:C;font-weight:700;font-size:80px;line-height:1;transform:rotate(-3deg);transform-origin:left}
+.ink .hand{color:var(--lilac)} .lil .hand, .cr .hand{color:var(--pink)} .pk .hand{color:var(--ink)}
+.handle{position:absolute;left:84px;bottom:230px;z-index:3;font-weight:700;font-size:30px;letter-spacing:.06em;opacity:.6}
+
+/* listas "top" */
+.top{list-style:none}
+.top li{display:flex;align-items:baseline;gap:34px;padding:26px 0;border-bottom:4px solid currentColor}
+.top li:last-child{border-bottom:0}
+.top b{font-weight:800;font-size:110px;line-height:.8;width:90px;flex:none}
+.top span{font-weight:800;font-size:74px;line-height:1.02;letter-spacing:-.02em}
+.top small{display:block;font-family:C;font-weight:700;font-size:56px;letter-spacing:0;margin-top:6px}
+.ink .top small{color:var(--lilac)} .cr .top small{color:var(--pink)}
+
+/* modelo para os seguidores */
+.campo{display:flex;flex-direction:column;gap:10px;margin-bottom:46px}
+.campo label{font-weight:800;font-size:42px;letter-spacing:.02em}
+.campo i{display:block;height:4px;background:var(--ink);opacity:.85;margin-top:64px}
+</style>
+</head>
+<body>
+
+<!-- 1 · CAPA -->
+<section class="card ink">
+  <div class="blob" style="width:760px;height:760px;background:var(--lilac);right:-420px;top:-380px"></div>
+  <div class="blob" style="width:520px;height:520px;background:var(--pink);left:-330px;top:860px"></div>
+  <div class="tag">Retrospectiva 2026</div>
+  <div class="c" style="top:330px">
+    <div class="big" style="font-size:200px">Zoe</div>
+    <div class="big" style="font-size:200px;color:var(--pink);white-space:nowrap">Wrapped</div>
+    <div class="big" style="font-size:170px;color:var(--lilac);margin-top:30px">2026</div>
+  </div>
+  <img src="img/zoe.png" alt="" style="position:absolute;right:-30px;bottom:-40px;width:640px;z-index:2;filter:drop-shadow(16px 16px 0 var(--pink))">
+  <div class="c" style="bottom:230px;width:420px"><div class="hand">foi um ano e tanto. segura aí.</div></div>
+</section>
+
+<!-- 2 · DIAS FORA DE CASA -->
+<section class="card lil">
+  <div class="faixa" style="background:var(--cream);top:1380px"></div>
+  <div class="tag">Dias fora de casa</div>
+  <div class="c" style="top:360px">
+    <div class="big" style="font-size:900px;line-height:.78">6</div>
+    <div class="sub" style="margin-top:40px">de 18 a 24 de setembro.</div>
+  </div>
+  <div class="c" style="top:1440px"><div class="hand">não recomendo.</div></div>
+</section>
+
+<!-- 3 · A CORRIDA -->
+<section class="card pk">
+  <div class="blob" style="width:700px;height:700px;background:var(--lilac);right:-300px;bottom:-200px;opacity:.9"></div>
+  <div class="tag">Minha corrida do ano</div>
+  <div class="c" style="top:380px">
+    <div class="big" style="font-size:380px">2 km</div>
+    <div class="lbl" style="font-size:92px;font-weight:800;margin-top:30px">em 7 minutos.</div>
+    <div class="sub" style="margin-top:40px">Das 8h43 às 8h50,<br>numa sexta de manhã.</div>
+  </div>
+  <div class="c" style="top:1340px;width:560px"><div class="hand">e nenhum carro me pegou.</div></div>
+</section>
+
+<!-- 4 · LUGARES -->
+<section class="card cr">
+  <div class="blob" style="width:640px;height:640px;background:var(--lilac);right:-260px;top:-180px"></div>
+  <div class="tag">Meus lugares do ano</div>
+  <div class="c" style="top:360px">
+    <ol class="top">
+      <li><b>1</b><span>Instituto Menino Deus<small>onde me acharam</small></span></li>
+      <li><b>2</b><span>Rua Lava Pés</span></li>
+      <li><b>3</b><span>Avenida Brasil</span></li>
+      <li><b>4</b><span>A minha casa<small>de onde eu não saio mais</small></span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5 · HUMANOS -->
+<section class="card ink">
+  <div class="faixa" style="background:var(--pink);top:1440px"></div>
+  <div class="tag">Meus humanos mais ouvidos</div>
+  <div class="c" style="top:360px">
+    <ol class="top">
+      <li><b>1</b><span>Isabela</span></li>
+      <li><b>2</b><span>Guilherme</span></li>
+      <li><b>3</b><span>Gabi</span></li>
+    </ol>
+    <div class="sub" style="margin-top:60px;color:var(--lilac)">Participação especial:</div>
+    <div class="lbl" style="font-size:88px;font-weight:800;margin-top:8px">uma cidade inteira.</div>
+  </div>
+</section>
+
+<!-- 6 · REENCONTROS -->
+<section class="card lil">
+  <div class="blob" style="width:760px;height:760px;background:var(--pink);left:-320px;bottom:-260px"></div>
+  <div class="tag">Voltaram pra casa</div>
+  <div class="c" style="top:340px">
+    <div class="big" style="font-size:780px;line-height:.78">4</div>
+    <div class="lbl" style="font-size:80px;font-weight:800;margin-top:30px">Bola · Bidi<br>Layde · Frida</div>
+    <div class="sub" style="margin-top:24px">alertas que passaram por aqui e terminaram em reencontro.</div>
+  </div>
+  <div class="c" style="top:1500px;left:440px"><div class="hand" style="color:var(--ink)">meu tipo favorito de final.</div></div>
+</section>
+
+<!-- 7 · NÚMEROS DO PERFIL -->
+<section class="card pk">
+  <div class="faixa" style="background:var(--ink);top:300px;height:60px;opacity:.15"></div>
+  <div class="tag">O perfil em números</div>
+  <div class="c" style="top:380px">
+    <div class="big" style="font-size:240px;white-space:nowrap">156 mil</div>
+    <div class="sub" style="margin-top:20px">visualizações desde setembro.</div>
+    <div class="big" style="font-size:240px;margin-top:110px;color:var(--ink);white-space:nowrap">43 mil</div>
+    <div class="sub" style="margin-top:20px">pessoas que me viram por aqui.</div>
+  </div>
+  <div class="c" style="top:1450px"><div class="hand">obrigada por cada uma.</div></div>
+</section>
+
+<!-- 8 · POST MAIS VISTO -->
+<section class="card ink">
+  <div class="blob" style="width:820px;height:820px;background:var(--lilac);right:-360px;top:420px;opacity:.95"></div>
+  <div class="tag">Meu post mais visto</div>
+  <img src="img/capa-03.png" alt="" style="position:absolute;left:84px;top:340px;width:500px;border-radius:24px;z-index:2;box-shadow:16px 16px 0 var(--pink);transform:rotate(-3deg)">
+  <div class="c" style="top:1300px">
+    <div class="lbl" style="font-size:66px;font-weight:800">Os 6 dias da Zoe · Parte 1</div>
+    <div class="big" style="font-size:200px;margin-top:22px;color:var(--pink)">27 mil</div>
+    <div class="sub" style="margin-top:10px">visualizações.</div>
+  </div>
+</section>
+
+<!-- 9 · FECHAMENTO -->
+<section class="card lil">
+  <div class="blob" style="width:980px;height:980px;background:var(--cream);left:50%;top:860px;transform:translateX(-50%)"></div>
+  <div class="tag">E vem mais</div>
+  <div class="c" style="top:340px">
+    <div class="lbl" style="font-size:96px;font-weight:800;line-height:1.02">Dia 16/12 eu faço<br><span style="color:var(--pink)">2 anos de casa.</span></div>
+    <div class="big" style="font-size:190px;margin-top:40px">2027, vem.</div>
+  </div>
+  <img src="img/zoe.png" alt="" style="position:absolute;left:50%;transform:translateX(-50%);bottom:-60px;width:620px;z-index:2;filter:drop-shadow(16px 16px 0 var(--pink))">
+</section>
+
+<!-- 10 · MODELO PARA OS SEGUIDORES -->
+<section class="card cr">
+  <div class="blob" style="width:560px;height:560px;background:var(--lilac);right:-240px;top:-200px"></div>
+  <div class="tag" style="color:var(--pink)">Agora é a sua vez</div>
+  <div class="c" style="top:330px">
+    <div class="lbl" style="font-size:96px;font-weight:800;line-height:1">O wrapped do<br>meu pet <span style="color:var(--pink)">2026</span></div>
+    <div style="margin-top:60px">
+      <div class="campo"><label>Nome</label><i></i></div>
+      <div class="campo"><label>Soneca favorita</label><i></i></div>
+      <div class="campo"><label>Melhor amigo</label><i></i></div>
+      <div class="campo"><label>Maior arte do ano</label><i></i></div>
+      <div class="campo"><label>Humano favorito</label><i></i></div>
+    </div>
+  </div>
+  <div class="c" style="bottom:230px"><div class="hand">printa, preenche e me marca: @souazoe.pf</div></div>
+</section>
+
+</body>
+</html>
