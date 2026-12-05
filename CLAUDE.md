@@ -93,7 +93,7 @@ capa/         # template HTML da capa do Reel 01 v2 (1080x1920, texto dentro do 
   img/capa.jpg  # foto usada na capa
 roteiros/     # roteiros de trabalho (versionado)
   serie-6-dias/   # série de 3 Reels narrados pela Isabela (dias 1-2, 3-5, 6-encontro): roteiro.md, README.md (status e como continuar) + painéis de mídia por episódio
-perdidos/     # artes recebidas de animais desaparecidos ou encontrados (ex.: garibaldi.jpeg, bob.jpeg, thor.jpeg, bola.jpeg, vila-luiza-1..3.jpeg, bidi.jpeg, bidi-print.jpeg, chiquinha-1..2.jpeg, nina.png)
+perdidos/     # artes recebidas de animais desaparecidos ou encontrados (ex.: garibaldi.jpeg, bob.jpeg, thor.jpeg, bola.jpeg, vila-luiza-1..3.jpeg, bidi.jpeg, bidi-print.jpeg, chiquinha-1..2.jpeg, nina.png, martha.png)
 templates/    # templates reutilizáveis na identidade da Zoe, sem o nome escrito (versionado)
   fonts/        # Poppins + Caveat compartilhadas pelos templates
   desaparecidos/  # alerta de desaparecido: feed 1080x1350 + Stories 1080x1920 do mesmo index.html
@@ -115,6 +115,8 @@ templates/    # templates reutilizáveis na identidade da Zoe, sem o nome escrit
     encontrado-vila-luiza.html # aviso de cachorro ENCONTRADO sem tutor conhecido (Stories + feed): tag ink "Cachorro encontrado",
                   # foto em polaroide inclinada (borda creme, "você me conhece?" à mão) atravessando do lilás para o bloco ink,
                   # anel rosa na marca de identificação ligado a um detalhe ampliado em círculo; modelo para os próximos (destaque "Perdidos")
+    encontrado-martha.html # aviso de cachorra ENCONTRADA no modelo do encontrado-vila-luiza.html, com nome conhecido (faixinha rosa):
+                  # anel no laço, detalhe com o "MARTHA", polaroide quase quadrada (--ar = proporção da foto)
     bidi-encontrado.html # aviso de "encontrado" do Bidi no modelo do bola-encontrada.html, adaptado a uma foto em pé
                   # (cartão centrado e mais estreito via --fw, cortado embaixo com aspect-ratio)
     recorte.py    # recorta os cães da arte recebida (rembg + opencv num venv temporário) → img/
@@ -124,6 +126,8 @@ templates/    # templates reutilizáveis na identidade da Zoe, sem o nome escrit
                   # e a foto da rua abaixo da caixa de texto, com uma arrumadinha leve → img/chiquinha.png e img/chiquinha-vista.jpg
     foto_nina.py  # foto da Nina tirada do print do Story (perdidos/nina.png): só a parte abaixo da caixa de texto, sem retoque → img/nina.jpg
     foto_vila_luiza.py # fotos do cachorro da Vila Luiza tiradas dos prints (sem a interface do Instagram) → img/vila-luiza.jpg e -olho.jpg
+    foto_martha.py # fotos da Martha tiradas do print do post do @cademeupetpf_ (perdidos/martha.png): a principal acima da
+                  # segunda foto colada na arte e o detalhe da faixa de dentro do círculo da arte → img/martha.jpg e -faixa.jpg
     foto_bidi.py  # foto do Bidi tirada de dentro da moldura azul da arte, só recorte (sem retoque) → img/bidi.png
     foto_bidi_encontrado.py # foto do Bidi para o aviso de encontrado, tirada do print do alerta (perdidos/bidi-print.jpeg):
                   # apaga os cantos e o nome à mão (inpaint) → img/bidi-encontrado.jpg
