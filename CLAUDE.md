@@ -148,6 +148,9 @@ templates/    # templates reutilizáveis na identidade da Zoe, sem o nome escrit
   wrapped/        # "Zoe Wrapped 2026": 10 Stories 1080x1920 na onda das retrospectivas de fim de ano (sem marca/cores do Spotify),
     wrapped.html  # um dado por tela em blocos ink/lilás/rosa/creme; 10º = modelo "O wrapped do meu pet" para os seguidores
     render.sh     # → saida/wrapped-1..10.png (./render.sh wrapped) + saida/wrapped-legendas.txt (marcações e TikTok)
+  contagem/       # Stories da contagem para os 2 anos de casa (7 a 15/12): "Faltam 9 dias" … "Falta 1 dia", número rosa + polaroide
+    contagem.html # uma foto antiga por dia (dia da adoção, em ordem) com comentário à mão; as duas últimas são de 2026
+    render.sh     # → saida/contagem-1.png (faltam 9, 7/12) … contagem-9.png (falta 1, 15/12)
   etiqueta/       # etiqueta dos saquinhos de petisco (lembrancinha da comemoração da volta da Zoe na creche), 9 x 5 cm, tudo em mm
     index.html    # lilás com a Zoe recortada (sombra rosa), tag "Voltei pra casa!", agradecimento, comentário à mão e caixa ink
                   # com o QR code + @souazoe.pf; o #hash escolhe o modo: #png, #grafica (2 mm de sangria) ou #folha (A4)

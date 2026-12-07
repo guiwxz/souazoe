@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Contagem · 2 anos de casa</title>
+<!--
+  Stories da contagem para os 2 anos de adoção da Zoe (16/12/2024 → 16/12/2026): "Faltam 9 dias" em 7/12 até "Falta 1 dia" em 15/12.
+  Uma foto antiga por dia (da pasta "dia da adoção", em ordem cronológica, e as duas últimas de 2026) + comentário à mão da Zoe.
+  Visual de álbum (creme, polaroide com fita lilás), como a série dos lares temporários, e número grande em rosa.
+  Render: ./render.sh contagem → saida/contagem-1.png (faltam 9) … contagem-9.png (falta 1).
+-->
+<style>
+@font-face{font-family:P;src:url(../fonts/Poppins-SemiBold.ttf);font-weight:600}
+@font-face{font-family:P;src:url(../fonts/Poppins-Bold.ttf);font-weight:700}
+@font-face{font-family:P;src:url(../fonts/Poppins-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:C;src:url(../fonts/Caveat.ttf);font-weight:400 700}
+:root{--ink:#17131F;--cream:#F6F1E9;--lilac:#B9A7F3;--pink:#EC4899;--muted:#6E667A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;font-family:P,sans-serif;-webkit-font-smoothing:antialiased}
+.card{width:1080px;height:1920px;position:relative;overflow:hidden;color:var(--ink);
+  background:radial-gradient(ellipse 80% 50% at 50% 45%,#FBF8F2 0%,var(--cream) 70%,#EDE5D8 100%)}
+.blob{position:absolute;width:900px;height:900px;border-radius:50%;background:var(--lilac);right:-420px;bottom:-300px;opacity:.55}
+.tag{position:absolute;top:225px;left:84px;background:var(--ink);color:var(--cream);font-weight:800;font-size:36px;letter-spacing:.08em;
+  text-transform:uppercase;padding:14px 22px 13px;box-shadow:8px 8px 0 var(--pink)}
+.dots{position:absolute;top:318px;left:84px;display:flex;gap:12px}
+.dots i{width:22px;height:22px;border-radius:50%;border:3px solid var(--ink)}
+.dots i.on{background:var(--ink)}
+.vbx{position:absolute;top:372px;left:84px;font-weight:800;font-size:72px;line-height:1}
+.cab{position:absolute;top:462px;left:70px;right:84px;display:flex;align-items:center;gap:34px}
+.num{font-weight:800;font-size:350px;line-height:.8;letter-spacing:-.06em;color:var(--pink)}
+.lado .vb{font-weight:800;font-size:84px;line-height:1}
+.lado .dd{font-weight:800;font-size:120px;line-height:1}
+.lado .pq{margin-top:18px;font-weight:600;font-size:36px;line-height:1.25;color:var(--muted);max-width:430px}
+.pola{position:absolute;left:50%;top:800px;width:660px;transform:translateX(-50%) rotate(var(--r));background:#fff;padding:24px 24px 0;
+  box-shadow:0 18px 40px rgba(23,19,31,.2),0 3px 8px rgba(23,19,31,.12);z-index:2}
+.pola img{display:block;width:612px;height:720px;object-fit:cover}
+.pola figcaption{height:120px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 10px;
+  font-family:C;font-weight:700;font-size:60px;line-height:1}
+.fita{position:absolute;top:-24px;left:50%;width:200px;height:52px;transform:translateX(-50%) rotate(-4deg);background:rgba(185,167,243,.85)}
+</style>
+</head>
+<body>
+
+<!-- faltam 9 -->
+<section class="card">
+  <div class="blob"></div>
+  <div class="tag">Contagem · 2 anos de casa</div>
+  <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="vbx">Faltam</div>
+  <div class="cab"><div class="num">9</div><div class="lado"><div class="dd">dias</div><div class="pq">pros meus 2 anos de casa · 16/12</div></div></div>
+  <figure class="pola" style="--r:-3deg"><div class="fita"></div><img src="img/9.jpg" alt="" style="object-position:50% 45%"><figcaption>a foto que a moça que me achou mandou</figcaption></figure>
+</section>
+
+<!-- faltam 8 -->
+<section class="card">
+  <div class="blob"></div>
+  <div class="tag">Contagem · 2 anos de casa</div>
+  <div class="dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="vbx">Faltam</div>
+  <div class="cab"><div class="num">8</div><div class="lado"><div class="dd">dias</div><div class="pq">pros meus 2 anos de casa · 16/12</div></div></div>
+  <figure class="pola" style="--r:2.5deg"><div class="fita"></div><img src="img/8.jpg" alt="" style="object-position:50% 42%"><figcaption>cara de quem já tinha decidido ficar</figcaption></figure>
+</section>
+
+<!-- faltam 7 -->
+<section class="card">
+  <div class="blob"></div>
+  <div class="tag">Contagem · 2 anos de casa</div>
+  <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="vbx">Faltam</div>
+  <div class="cab"><div class="num">7</div><div class="lado"><div class="dd">dias</div><div class="pq">pros meus 2 anos de casa · 16/12</div></div></div>
+  <figure class="pola" style="--r:-2deg"><div class="fita"></div><img src="img/7.jpg" alt="" style="object-position:50% 60%"><figcaption>primeira vacina. fui corajosa (acho)</figcaption></figure>
+</section>
+
+<!-- faltam 6 -->
+<section class="card">
+  <div class="blob"></div>
+  <div class="tag">Contagem · 2 anos de casa</div>
+  <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="vbx">Faltam</div>
+  <div class="cab"><div class="num">6</div><div class="lado"><div class="dd">dias</div><div class="pq">pros meus 2 anos de casa · 16/12</div></div></div>
+  <figure class="pola" style="--r:3deg"><div class="fita"></div><img src="img/6.jpg" alt="" style="object-position:50% 55%"><figcaption>modo soneca: ativado</figcaption></figure>
+</section>
+
+<!-- faltam 5 -->
+<section class="card">
+  <div class="blob"></div>
+  <div class="tag">Contagem · 2 anos de casa</div>
+  <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  <div class="vbx">Faltam</div>
+  <div class="cab"><div class="num">5</div><div class="lado"><div class="dd">dias</div><div class="pq">pros meus 2 anos de casa · 16/12</div></div></div>
+  <figure class="pola" style="--r:-2.5deg"><div class="fita"></div><img src="img/5.jpg" alt="" style="object-position:50% 55%"><figcaption>eu e a pelúcia lilás</figcaption></figure>
+</section>
+
+<!-- faltam 4 -->
+<section class="card">
+  <div class="blob"></div>
+  <div class="tag">Contagem · 2 anos de casa</div>
+  <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="vbx">Faltam</div>
+  <div class="cab"><div class="num">4</div><div class="lado"><div class="dd">dias</div><div class="pq">pros meus 2 anos de casa · 16/12</div></div></div>
+  <figure class="pola" style="--r:2deg"><div class="fita"></div><img src="img/4.jpg" alt="" style="object-position:45% 62%"><figcaption>a cama era maior que eu</figcaption></figure>
+</section>
+
+<!-- faltam 3 -->
+<section class="card">
+  <div class="blob"></div>
+  <div class="tag">Contagem · 2 anos de casa</div>
+  <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+  <div class="vbx">Faltam</div>
+  <div class="cab"><div class="num">3</div><div class="lado"><div class="dd">dias</div><div class="pq">pros meus 2 anos de casa · 16/12</div></div></div>
+  <figure class="pola" style="--r:-3deg"><div class="fita"></div><img src="img/3.jpg" alt="" style="object-position:50% 38%"><figcaption>meu primeiro Natal em família</figcaption></figure>
+</section>
+
+<!-- faltam 2 -->
+<section class="card">
+  <div class="blob"></div>
+  <div class="tag">Contagem · 2 anos de casa</div>
+  <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+  <div class="vbx">Faltam</div>
+  <div class="cab"><div class="num">2</div><div class="lado"><div class="dd">dias</div><div class="pq">pros meus 2 anos de casa · 16/12</div></div></div>
+  <figure class="pola" style="--r:2.5deg"><div class="fita"></div><img src="img/2.jpg" alt="" style="object-position:50% 50%"><figcaption>hoje: cresci. só um pouco.</figcaption></figure>
+</section>
+
+<!-- faltam 1 -->
+<section class="card">
+  <div class="blob"></div>
+  <div class="tag">Contagem · 2 anos de casa</div>
+  <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+  <div class="vbx">Falta</div>
+  <div class="cab"><div class="num">1</div><div class="lado"><div class="dd">dia</div><div class="pq">pros meus 2 anos de casa · 16/12</div></div></div>
+  <figure class="pola" style="--r:-2deg"><div class="fita"></div><img src="img/1.jpg" alt="" style="object-position:40% 30%"><figcaption>amanhã faz 2 anos.</figcaption></figure>
+</section>
+
+</body>
+</html>
