@@ -218,4 +218,8 @@ No Windows (Git Bash), o ffmpeg e o rclone vêm do winget (`Gyan.FFmpeg`, `Rclon
 - Alertas de desaparecidos/encontrados: a foto do cachorro é a prioridade. Ele aparece inteiro e grande, sem cortar e sem nada por
   cima (degradê, nome e texto ficam fora dele). Não reconstruir partes escondidas: usar só o que foi enviado. Uma segunda foto
   (ex.: onde ele foi visto) vai num Story separado, nunca na mesma arte.
+- **Datas de postagem viram evento na agenda.** Sempre que sugerir (ou mudar) uma data para postar algo, criar ou atualizar o evento
+  na agenda Google **souazoe.pf** (conector Google Calendar; não é a agenda principal): título no padrão "📲 Postar …" (feed) ou
+  "📱 Stories: …", horário de pico (ter, qua e sex, 18h–21h), lembrete de 30 min e, na descrição, o que é a peça, onde estão as
+  artes no Drive ("artes prontas") e o que falta. Conferir antes os eventos já existentes para não duplicar nem chocar horários.
 - Mídia bruta (drive/, videos/, audios/) não vai para o git. Renders finais em saida/ vão, assim como scripts, templates, fontes, imagens recortadas e documentos.
