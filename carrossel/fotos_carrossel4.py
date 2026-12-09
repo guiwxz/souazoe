@@ -11,7 +11,7 @@ AD, AR = RAIZ / 'drive' / 'dia da adoção', RAIZ / 'drive' / 'Zoe archives'
 OUT = RAIZ / 'carrossel' / 'img' / 'carrossel4'
 FOTOS = {  # nome: (origem, recorte (x0, y0, x1, y1) em px do original ou None)
     'capa.jpg': (AD / 'BB8512C3-A423-4464-B3CB-4681C07CCE9E.JPG', None),
-    'cantinho.jpg': (AD / 'E70556EC-00DA-4268-8865-68BB9D036A07.JPG', (0, 1500, 2160, 3840)),
+    'cercadinho.jpg': (AD / 'PHOTO-2024-12-27-10-12-54.jpg', (0, 400, 900, 960)),  # 27/12/2024, no cercadinho
     'caixinha-filhote.jpg': (AR / '6A3F4369-90F8-438D-929E-EAA92DBD9E9B.JPG', (560, 1050, 2090, 2380)),
     'caixinha-escritorio.jpg': (AR / 'FAD3CEB5-BF33-46E8-89FD-C883573B31B5.JPG', (230, 1150, 2060, 2560)),
 }
