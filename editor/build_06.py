@@ -59,7 +59,7 @@ txt(at(5) + .2, at(6) - .1, 'Mid', r'Até que, em\Nsetembro, eu sumi\Npor 6 dias
 txt(at(6) + .2, at(6) + 2.4, 'Mid', r'Uma cidade\Ninteira me\Nprocurou.', 1000)
 txt(at(6) + 2.6, at(7) - .1, 'MidPink', r'E me\Nencontrou\Nde novo.', 1000)
 txt(at(7) + .2, at(8) - .1, 'Mid', r'Há 2 anos\Neu ganhei\Numa família.', 1050)
-txt(at(8) + .2, at(9) - .1, 'Mid', r'Este ano, uma\Ncidade inteira\Nme devolveu\Npra ela.', 640)
+txt(at(8) + .2, at(9) - .1, 'Mid', r'Este ano, uma\Ncidade inteira\Nme devolveu\Npra ela.', 560)
 E0 = at(9)
 txt(E0 + .1, E0 + END, 'EndBig', r'2 anos\Nde casa.', 800)
 txt(E0 + .5, E0 + END, 'EndSub', r'16/12/2024 → 16/12/2026', 1110)
