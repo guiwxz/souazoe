@@ -90,6 +90,8 @@ carrossel/    # template padronizado dos carrosséis (versionado)
   fotos_carrossel2.py # fotos do carrossel 2 (drive/dia da adoção, drive/Luma) → img/carrossel2/
   carrossel4.html # carrossel 4 "Adotou um filhote? O que a gente fez quando eu cheguei" (vacinas, cercadinho, tapetinho, comandos, caixinha, adestramento)
   fotos_carrossel4.py # fotos do carrossel 4 (dia da adoção + Zoe archives) → img/carrossel4/
+  carrossel5.html # carrossel 5 "Dezembro Verde" (CAUSA: abandono e maus-tratos, lei, denúncia, responsabilidade; verde só como acento)
+  fotos_carrossel5.py # fotos do carrossel 5 (Zoe archives + dia da adoção) → img/carrossel5/
   carrossel3.html # carrossel 3 "5 coisas que a gente faria diferente" (utilidade): capa lilás com a Zoe recortada, cards numerados
   img/          # fotos já recortadas para cada card (1.jpg..9.jpg; as do carrossel 2 em img/carrossel2/)
   fonts/        # Poppins + Caveat (manuscrita)
@@ -164,6 +166,7 @@ saida/        # renders finais (versionado), um agrupamento por peça
   carrossel/carrossel1/   # zoe-01..09.png + _preview.jpg (carrossel de apresentação)
   carrossel/carrossel2/   # zoe-01..09.png + _preview.jpg ("Antes de eu sumir, eu fui encontrada", a adoção)
   carrossel/carrossel4/   # zoe-01..08.png + _preview.jpg + legenda.txt ("O que a gente fez quando eu cheguei")
+  carrossel/carrossel5/   # zoe-01..07.png + _preview.jpg + legenda.txt ("Dezembro Verde")
   carrossel/carrossel3/   # zoe-01..07.png + _preview.jpg ("5 coisas que a gente faria diferente")
   video/video1/           # 01-como-encontraram-a-zoe-v2.mp4 + capa-01-v2.png: o Reel 01 PUBLICADO (build_01_v2.py + capa/)
                           # e 01-como-encontramos-a-zoe.mp4 + legendas-01.ass: a versão narrada (build_01.py), que não está em drive/posts/

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Carrossel 5 · Dezembro Verde</title>
+<style>
+@font-face{font-family:P;src:url(fonts/Poppins-Regular.ttf);font-weight:400}
+@font-face{font-family:P;src:url(fonts/Poppins-Medium.ttf);font-weight:500}
+@font-face{font-family:P;src:url(fonts/Poppins-SemiBold.ttf);font-weight:600}
+@font-face{font-family:P;src:url(fonts/Poppins-Bold.ttf);font-weight:700}
+@font-face{font-family:P;src:url(fonts/Poppins-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:C;src:url(fonts/Caveat.ttf);font-weight:400 700}
+
+:root{
+  --ink:#17131F; --cream:#F6F1E9; --lilac:#B9A7F3; --pink:#EC4899; --muted:#6E667A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;font-family:P,sans-serif;-webkit-font-smoothing:antialiased}
+
+.card{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--cream);color:var(--ink)}
+.card.dark{background:var(--ink);color:var(--cream)}
+
+/* barra de progresso do carrossel */
+.bar{position:absolute;top:44px;left:72px;right:72px;display:flex;gap:10px;z-index:5}
+.bar i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.35)}
+.bar i.on{background:#fff}
+
+.tag{position:absolute;top:76px;left:72px;z-index:5;font-weight:700;font-size:26px;letter-spacing:.14em;text-transform:uppercase;color:#fff;
+  text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.tag b{color:var(--lilac)}
+
+/* layout A: foto inteira + texto sobre degradê */
+.full img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.full::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(15,11,20,.45) 0%,rgba(15,11,20,0) 22%,rgba(15,11,20,0) 42%,rgba(15,11,20,.88) 78%,rgba(15,11,20,.96) 100%)}
+.full .txt{position:absolute;left:72px;right:72px;bottom:96px;z-index:3;color:#fff}
+
+/* layout B: foto em cima, painel de texto embaixo */
+.split img{position:absolute;top:0;left:0;width:100%;height:var(--ph,760px);object-fit:cover}
+.split::before{content:"";position:absolute;top:0;left:0;right:0;height:260px;z-index:1;
+  background:linear-gradient(180deg,rgba(15,11,20,.55),rgba(15,11,20,0))}
+.split .txt{position:absolute;left:72px;right:72px;top:calc(var(--ph,760px) + 56px);bottom:80px;z-index:3;display:flex;flex-direction:column;justify-content:center}
+
+/* tipografia */
+.h{font-weight:800;font-size:84px;line-height:1.02;letter-spacing:-.025em}
+.h2{font-weight:800;font-size:62px;line-height:1.06;letter-spacing:-.02em}
+.p{font-weight:500;font-size:40px;line-height:1.3;letter-spacing:-.005em}
+.p.s{font-size:36px}
+.lead{font-weight:400;font-size:40px;line-height:1.3;opacity:.92}
+.hand{font-family:C;font-weight:700;font-size:62px;line-height:1;color:var(--pink);transform:rotate(-2deg);transform-origin:left}
+.full .hand{color:var(--lilac)}
+.sp{height:28px}.sp2{height:44px}
+.hl{color:var(--pink)} .full .hl, .dark .hl{color:var(--lilac)}
+.mk{background:linear-gradient(transparent 58%,rgba(185,167,243,.55) 58%);padding:0 .06em}
+.dark .mk{background:linear-gradient(transparent 60%,rgba(236,72,153,.55) 60%)}
+
+.swipe{position:absolute;right:72px;bottom:100px;z-index:4;font-weight:600;font-size:26px;letter-spacing:.12em;text-transform:uppercase;color:#fff;opacity:.85}
+.foot{position:absolute;left:72px;right:72px;bottom:56px;z-index:4;display:flex;justify-content:space-between;font-weight:600;font-size:24px;letter-spacing:.12em;text-transform:uppercase;opacity:.55}
+
+/* card 6: estética documental */
+.doc img{filter:grayscale(1) contrast(1.1) brightness(.9)}
+.rec{position:absolute;top:118px;right:72px;z-index:5;display:flex;align-items:center;gap:12px;color:#fff;font-weight:700;font-size:26px;letter-spacing:.12em}
+.rec::before{content:"";width:18px;height:18px;border-radius:50%;background:#FF3B3B}
+.big6{font-weight:800;font-size:150px;line-height:.9;letter-spacing:-.04em;color:var(--lilac)}
+
+/* card 5: cartaz */
+.poster img{filter:none}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chips span{font-weight:600;font-size:28px;padding:10px 22px;border-radius:40px;border:2px solid rgba(246,241,233,.35)}
+
+/* card 9: chamada para seguir */
+.follow{display:flex;align-items:center;gap:22px;padding:18px 18px 18px 18px;border-radius:28px;background:rgba(246,241,233,.12);border:2px solid rgba(246,241,233,.22);backdrop-filter:blur(8px)}
+.follow .av{width:92px;height:92px;border-radius:50%;object-fit:cover;position:static;border:3px solid var(--lilac)}
+.follow .nm{flex:1;font-weight:700;font-size:34px;line-height:1.15}
+.follow .nm small{display:block;font-weight:500;font-size:24px;opacity:.7;letter-spacing:.02em}
+.follow .bt{font-weight:700;font-size:32px;padding:18px 40px;border-radius:18px;background:var(--pink);color:#fff}
+.list{font-weight:500;font-size:36px;line-height:1.45;opacity:.9}
+.list b{color:var(--lilac);font-weight:700;margin-right:12px}
+
+/* carrossel 5 · Dezembro Verde: o verde só como acento da campanha (tag e marca-texto), o resto na identidade da Zoe */
+:root{--green:#2FA36B}
+.verde{display:inline-block;background:var(--green);color:#fff;font-weight:800;font-size:28px;letter-spacing:.1em;text-transform:uppercase;padding:12px 20px 11px;box-shadow:8px 8px 0 var(--ink)}
+.mkv{background:linear-gradient(transparent 58%,rgba(47,163,107,.45) 58%);padding:0 .06em}
+.dark .mkv{background:linear-gradient(transparent 60%,rgba(47,163,107,.6) 60%)}
+.hlg{color:#5CD39A}
+.item .txt{position:absolute;left:72px;right:72px;top:150px;bottom:110px;display:flex;flex-direction:column;justify-content:center}
+.item .h2{font-size:72px}
+.item .p{margin-top:30px}
+.item .hand{margin-top:40px}
+.cream-bar .bar i{background:rgba(23,19,31,.18)} .cream-bar .bar i.on{background:var(--ink)}
+.serie{position:absolute;left:72px;bottom:56px;font-weight:700;font-size:24px;letter-spacing:.12em;text-transform:uppercase;opacity:.45}
+.lst{margin-top:34px;display:flex;flex-direction:column;gap:20px}
+.lst div{display:flex;gap:22px;align-items:baseline;font-weight:600;font-size:40px;line-height:1.25}
+.lst b{flex:none;width:46px;height:46px;border-radius:50%;background:var(--green);color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;transform:translateY(6px)}
+.box{margin-top:30px;border:3px solid currentColor;border-radius:22px;padding:24px 28px}
+.box .big{font-weight:800;font-size:110px;line-height:1;color:#5CD39A}
+</style>
+</head>
+<body>
+
+<!-- 1 · CAPA -->
+<section class="card full">
+  <img src="img/carrossel5/janela.jpg" alt="" style="object-position:50% 40%">
+  <div class="bar"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="txt">
+    <div class="verde">Dezembro Verde</div>
+    <div class="sp2"></div>
+    <div class="h" style="font-size:78px">O mês contra o abandono e os <span class="hlg" style="white-space:nowrap">maus&#8209;tratos</span> de animais.</div>
+    <div class="sp2"></div>
+    <div class="hand">esse assunto é pessoal pra mim.</div>
+  </div>
+</section>
+
+<!-- 2 · EU FUI ABANDONADA -->
+<section class="card split dark" style="--ph:700px">
+  <img src="img/carrossel5/resgate.jpg" alt="" style="object-position:50% 22%">
+  <div class="bar"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="txt" style="top:740px">
+    <div class="h2">Eu fui abandonada.</div>
+    <div class="sp"></div>
+    <div class="p s" style="opacity:.85">Eu e minha irmã, filhotes, num terreno baldio. Na chuva. Essa é a foto de quem achou a gente.</div>
+    <div class="sp"></div>
+    <div class="hand" style="color:var(--lilac)">a Luma também. e tantos outros.</div>
+  </div>
+</section>
+
+<!-- 3 · É CRIME -->
+<section class="card item cream-bar">
+  <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  <div class="txt">
+    <div class="h2">Abandonar é <span style="white-space:nowrap">maus&#8209;tratos.</span><br><span class="mkv">E <span style="white-space:nowrap">maus&#8209;tratos</span> é crime.</span></div>
+    <div class="p">Para cães e gatos, a pena é de 2 a 5 anos de reclusão, multa e proibição da guarda.</div>
+    <div class="p s" style="color:var(--muted)">Lei 14.064/2020</div>
+  </div>
+  <div class="serie">Dezembro Verde · Zoe</div>
+</section>
+
+<!-- 4 · NÃO É SÓ VIOLÊNCIA -->
+<section class="card item dark">
+  <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="txt">
+    <div class="h2"><span style="white-space:nowrap">Maus&#8209;tratos</span> não é só violência.</div>
+    <div class="lst">
+      <div><b>1</b>Deixar sem água ou sem comida</div>
+      <div><b>2</b>Prender em corrente curta</div>
+      <div><b>3</b>Deixar sem abrigo do sol e da chuva</div>
+      <div><b>4</b>Negar atendimento veterinário</div>
+      <div><b>5</b>Abandonar</div>
+    </div>
+  </div>
+  <div class="serie">Dezembro Verde · Zoe</div>
+</section>
+
+<!-- 5 · DENUNCIE -->
+<section class="card item cream-bar">
+  <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+  <div class="txt">
+    <div class="h2">Viu? <span class="mkv">Denuncie.</span></div>
+    <div class="box"><div style="font-weight:700;font-size:34px">Em flagrante, ligue</div><div class="big" style="color:var(--green)">190</div></div>
+    <div class="p">Fora do flagrante, registre um boletim de ocorrência na delegacia ou online.</div>
+    <div class="p s" style="color:var(--muted)">Junte fotos, vídeos, o endereço e a data.</div>
+  </div>
+  <div class="serie">Dezembro Verde · Zoe</div>
+</section>
+
+<!-- 6 · RESPONSABILIDADE -->
+<section class="card item dark">
+  <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+  <div class="txt">
+    <div class="h2">E antes de tudo: <span class="mkv">responsabilidade.</span></div>
+    <div class="lst">
+      <div><b>✓</b>Castre</div>
+      <div><b>✓</b>Identifique: coleira com telefone e microchip</div>
+      <div><b>✓</b>Animal não é presente surpresa</div>
+      <div><b>✓</b>Não pode ficar? Procure uma ONG. Nunca abandone</div>
+    </div>
+    <div class="hand" style="color:var(--lilac)">e se não puder adotar, seja lar temporário. aqui em casa foram 6.</div>
+  </div>
+  <div class="serie">Dezembro Verde · Zoe</div>
+</section>
+
+<!-- 7 · COMPARTILHA E SEGUE -->
+<section class="card split dark" style="--ph:600px">
+  <img src="img/carrossel5/cama.jpg" alt="" style="object-position:50% 55%">
+  <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+  <div class="txt" style="top:640px;bottom:60px">
+    <div class="h2">Compartilha. Alguém precisa ver isso.</div>
+    <div class="sp"></div>
+    <div class="p s" style="opacity:.85">Com @projetosocialventosdosul e @pataviralata</div>
+    <div class="sp2"></div>
+    <div class="follow">
+      <img class="av" src="img/1.jpg" alt="" style="object-position:30% 30%">
+      <div class="nm">Zoe | Causas Animais<small>Passo Fundo/RS</small></div>
+      <div class="bt">Seguir</div>
+    </div>
+    <div class="sp2"></div>
+    <div class="hand" style="font-size:54px;color:var(--lilac)">eu tive sorte. que todos tenham.</div>
+  </div>
+</section>
+
+</body>
+</html>
