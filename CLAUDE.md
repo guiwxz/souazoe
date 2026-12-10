@@ -81,6 +81,9 @@ editor/       # pipeline dos Reels em ffmpeg
   words-05.json # timestamps por palavra da narração do Reel 05, já na linha do tempo final
   trilha_05.py  # trilha do Reel 05: o groove do vislumbre do Ep. 2 em 120 BPM, com uma marca leve em cada passagem dela numa câmera; chamada pelo build_05
   capa_05.py    # capa do Reel 05 (padrão das capas 03/04, 6 de 6 dias cheios): o mapa da rota + a Zoe recortada → saida/video/video5/capa-05.png
+  build_06.py   # Reel 06 "2 anos de Zoe" (16/12, Collab): ~40 s só com fotos (zoom lento) + texto na tela na voz da Zoe, sem narração
+                # ("Eu fui encontrada duas vezes." → adoção → cresci → flash da busca → "Há 2 anos eu ganhei uma família...") → saida/video/video6/
+  trilha_06.py  # trilha do Reel 06 (80 BPM, piano + pad; só pad no flash da busca, abre no reencontro) → audios/trilha-06.wav
   mapa.py       # mapas 1080x1920 com as ruas reais de Passo Fundo (OpenStreetMap, cache em videos/osm-passo-fundo.json) na identidade da Zoe, via Chrome headless (ex.: python editor/mapa.py ep1; ep2 e ep2-camadas para o Reel 04; ep3 e ep3-camadas para o Reel 05)
   fonts/        # Poppins + Caveat
 carrossel/    # template padronizado dos carrosséis (versionado)
@@ -173,6 +176,7 @@ saida/        # renders finais (versionado), um agrupamento por peça
   video/video3/           # 03-os-6-dias-parte-1.mp4 (+ -sem-musica.mp4) + legendas-03.ass + capa-03.png + legenda-03.txt (texto do post: Instagram e TikTok)
   video/video2/           # 02-tchau-cartaz.mp4 (+ -sem-musica.mp4, para usar áudio em alta no app) + capa-02.png + legendas-02.ass
   video/video4/           # 04-os-6-dias-parte-2.mp4 (+ -sem-musica.mp4) + legendas-04.ass + capa-04.png + legenda-04.txt (Instagram e TikTok)
+  video/video6/           # 06-2-anos-de-zoe.mp4 (+ -sem-musica.mp4) + legendas-06.ass + capa-06.png + legenda-06.txt (Instagram e TikTok)
   video/video5/           # 05-os-6-dias-parte-3.mp4 (+ -sem-musica.mp4) + legendas-05.ass + capa-05.png + legenda-05.txt (Instagram e TikTok)
 ```
 
