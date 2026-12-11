@@ -88,6 +88,9 @@ body{background:#000;font-family:P,sans-serif;-webkit-font-smoothing:antialiased
 .item .p{margin-top:30px}
 .item .hand{margin-top:40px}
 .cream-bar .bar i{background:rgba(23,19,31,.18)} .cream-bar .bar i.on{background:var(--ink)}
+.pinkcard{background:var(--pink);color:#fff}
+.pinkcard .bar i{background:rgba(23,19,31,.25)} .pinkcard .bar i.on{background:var(--ink)}
+.pinkcard .p{color:#fff}
 .serie{position:absolute;left:72px;bottom:56px;font-weight:700;font-size:24px;letter-spacing:.12em;text-transform:uppercase;opacity:.45}
 .lst{margin-top:34px;display:flex;flex-direction:column;gap:20px}
 .lst div{display:flex;gap:22px;align-items:baseline;font-weight:600;font-size:40px;line-height:1.25}
@@ -101,7 +104,7 @@ body{background:#000;font-family:P,sans-serif;-webkit-font-smoothing:antialiased
 <!-- 1 · CAPA -->
 <section class="card full">
   <img src="img/carrossel5/janela.jpg" alt="" style="object-position:50% 40%">
-  <div class="bar"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="bar"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="txt">
     <div class="verde">Dezembro Verde</div>
     <div class="sp2"></div>
@@ -114,7 +117,7 @@ body{background:#000;font-family:P,sans-serif;-webkit-font-smoothing:antialiased
 <!-- 2 · EU FUI ABANDONADA -->
 <section class="card split dark" style="--ph:700px">
   <img src="img/carrossel5/resgate.jpg" alt="" style="object-position:50% 22%">
-  <div class="bar"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="bar"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="txt" style="top:740px">
     <div class="h2">Eu fui abandonada.</div>
     <div class="sp"></div>
@@ -126,7 +129,7 @@ body{background:#000;font-family:P,sans-serif;-webkit-font-smoothing:antialiased
 
 <!-- 3 · É CRIME -->
 <section class="card item cream-bar">
-  <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="txt">
     <div class="h2">Abandonar é <span style="white-space:nowrap">maus&#8209;tratos.</span><br><span class="mkv">E <span style="white-space:nowrap">maus&#8209;tratos</span> é crime.</span></div>
     <div class="p">Para cães e gatos, a pena é de 2 a 5 anos de reclusão, multa e proibição da guarda.</div>
@@ -137,7 +140,7 @@ body{background:#000;font-family:P,sans-serif;-webkit-font-smoothing:antialiased
 
 <!-- 4 · NÃO É SÓ VIOLÊNCIA -->
 <section class="card item dark">
-  <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
   <div class="txt">
     <div class="h2"><span style="white-space:nowrap">Maus&#8209;tratos</span> não é só violência.</div>
     <div class="lst">
@@ -153,7 +156,7 @@ body{background:#000;font-family:P,sans-serif;-webkit-font-smoothing:antialiased
 
 <!-- 5 · DENUNCIE -->
 <section class="card item cream-bar">
-  <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+  <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
   <div class="txt">
     <div class="h2">Viu? <span class="mkv">Denuncie.</span></div>
     <div class="box"><div style="font-weight:700;font-size:34px">Em flagrante, ligue</div><div class="big" style="color:var(--green)">190</div></div>
@@ -163,15 +166,28 @@ body{background:#000;font-family:P,sans-serif;-webkit-font-smoothing:antialiased
   <div class="serie">Dezembro Verde · Zoe</div>
 </section>
 
-<!-- 6 · RESPONSABILIDADE -->
+<!-- 6 · ANIMAL NÃO É PRESENTE (destaque pedido em 11/12: adoção por impulso no Natal) -->
+<section class="card item pinkcard">
+  <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+  <div class="txt">
+    <div class="verde" style="align-self:flex-start;box-shadow:8px 8px 0 var(--ink)">Natal</div>
+    <div class="h" style="font-size:104px;margin-top:40px">Animal não é presente.</div>
+    <div class="h2" style="margin-top:18px;color:var(--ink)">É uma escolha pra vida toda.</div>
+    <div class="p" style="margin-top:40px">No fim do ano, muita gente adota no impulso. Quando a novidade passa, muitos acabam devolvidos ou abandonados.</div>
+    <div class="p s" style="margin-top:24px;font-weight:700">Antes de adotar: quem vai cuidar daqui a 10, 15 anos? Cabe na rotina, na casa e no orçamento?</div>
+    <div class="hand" style="color:var(--ink)">eu tô aqui há 2 anos. e vou ficar.</div>
+  </div>
+  <div class="serie" style="color:var(--ink)">Dezembro Verde · Zoe</div>
+</section>
+
+<!-- 7 · RESPONSABILIDADE -->
 <section class="card item dark">
-  <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+  <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
   <div class="txt">
     <div class="h2">E antes de tudo: <span class="mkv">responsabilidade.</span></div>
     <div class="lst">
       <div><b>✓</b>Castre</div>
       <div><b>✓</b>Identifique: coleira com telefone e microchip</div>
-      <div><b>✓</b>Animal não é presente surpresa</div>
       <div><b>✓</b>Não pode ficar? Procure uma ONG. Nunca abandone</div>
     </div>
     <div class="hand" style="color:var(--lilac)">e se não puder adotar, seja lar temporário. aqui em casa foram 6.</div>
@@ -179,10 +195,10 @@ body{background:#000;font-family:P,sans-serif;-webkit-font-smoothing:antialiased
   <div class="serie">Dezembro Verde · Zoe</div>
 </section>
 
-<!-- 7 · COMPARTILHA E SEGUE -->
+<!-- 8 · COMPARTILHA E SEGUE -->
 <section class="card split dark" style="--ph:600px">
   <img src="img/carrossel5/cama.jpg" alt="" style="object-position:50% 55%">
-  <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+  <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
   <div class="txt" style="top:640px;bottom:60px">
     <div class="h2">Compartilha. Alguém precisa ver isso.</div>
     <div class="sp"></div>
