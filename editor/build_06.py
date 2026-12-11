@@ -1,6 +1,6 @@
 """Reel 06 "2 anos de Zoe" (16/12, Collab com a Isabela e a @projetosocialventosdosul): ~41 s, 1080x1920, 30 fps, sem narração.
 
-Fotos com movimento lento + texto na tela na voz da Zoe. Gancho "Eu fui encontrada duas vezes." e fecho
+Fotos e vídeos dela em casa (videos/dogos/) com movimento lento + texto na tela na voz da Zoe. Gancho "Eu fui encontrada duas vezes." e fecho
 "Há 2 anos eu ganhei uma família. Este ano, uma cidade inteira me devolveu pra ela." Só fatos já contados
 (roteiros/2-anos-adocao/plano.md). Busca só de passagem (cartaz, câmeras, reencontro), sem detalhes.
 Fotos: carrossel/img/ (+ carrossel2/, carrossel4/) e drive/Zoe archives/IMG_8651.JPG.
@@ -21,16 +21,21 @@ TMP.mkdir(parents=True, exist_ok=True)
 FPS = 30
 
 # (imagem, duração s, zoom de→para, foco x,y em 0..1, p&b)
+D = R / 'videos' / 'dogos'  # vídeos da Zoe em casa (pasta "Family dogos" do Drive, baixados pelo conector)
 SHOTS = [
     (C / 'carrossel2/resgate.jpg', 6.5, (1.00, 1.12), (0.55, 0.35), False),
     (C / 'carrossel2/pelucia.jpg', 3.5, (1.05, 1.15), (0.45, 0.45), False),
     (C / 'carrossel4/capa.jpg', 3.5, (1.12, 1.02), (0.45, 0.40), False),
     (C / 'carrossel2/natal.jpg', 3.0, (1.00, 1.10), (0.40, 0.45), False),
-    (C / '2.jpg', 3.0, (1.05, 1.15), (0.45, 0.45), False),
+    # "Eu cresci": vídeos dela em casa, tela cheia (CLIP: duração, arquivo, início, zoom de→para)
+    ('CLIP', 1.5, D / 'v09.mp4', 12.5, (1.00, 1.06)),   # correndo na grama de peitoral
+    ('CLIP', 1.5, D / 'v13.mov', 1.5, (1.00, 1.06)),    # camiseta do Brasil e o brinquedo
+    ('CLIP', 1.5, D / 'v10.mov', 3.0, (1.00, 1.06)),    # correndo pela sala
+    ('CLIP', 1.5, D / 'v04.mp4', 2.0, (1.00, 1.06)),    # de barriga pra cima no sofá
     ('VIDEO', 3.6, R / 'saida/video/video5/05-os-6-dias-parte-3-sem-musica.mp4', 41.3, (40, 456, 1000, 666)),  # câmera de 18/09: ela atravessando a rua
     (C / '7.jpg', 5.0, (1.00, 1.12), (0.55, 0.40), False),
-    (C / '1.jpg', 4.5, (1.05, 1.15), (0.40, 0.30), False),
-    (R / 'drive/Zoe archives/IMG_8651.JPG', 4.5, (1.15, 1.02), (0.40, 0.55), False),
+    ('CLIP', 4.5, D / 'v11.mov', 4.5, (1.00, 1.08)),    # no colo, de bandana xadrez
+    ('CLIP', 4.5, D / 'v05.mp4', 15.3, (1.00, 1.08)),   # de moletom verde, segura em casa
 ]
 END = 3.5  # cartela final (ink)
 
@@ -53,14 +58,15 @@ txt(3.4, 6.4, 'Mid', r'A primeira,\Nfilhote, na chuva,\Nnum terreno baldio.', 10
 txt(at(1) + .2, at(2) - .1, 'Mid', r'Uma ONG\Ncompartilhou.\NA Isabela viu.', 1050)
 txt(at(2) + .2, at(3) - .1, 'Mid', r'16/12/2024:\Neles foram\Nme buscar.', 1050)
 txt(at(3) + .2, at(4) - .1, 'Mid', r'Primeiro Natal\Nem família.', 1250)
-txt(at(4) + .2, at(5) - .1, 'Mid', r'Eu cresci.', 1000)
-txt(at(4) + .8, at(5) - .1, 'Hand', r'(um pouco)', 1150)
-txt(at(5) + .2, at(6) - .1, 'Mid', r'Até que, em\Nsetembro, eu sumi\Npor 6 dias.', 1330)
-txt(at(6) + .2, at(6) + 2.4, 'Mid', r'Uma cidade\Ninteira me\Nprocurou.', 1000)
-txt(at(6) + 2.6, at(7) - .1, 'MidPink', r'E me\Nencontrou\Nde novo.', 1000)
-txt(at(7) + .2, at(8) - .1, 'Mid', r'Há 2 anos\Neu ganhei\Numa família.', 1050)
-txt(at(8) + .2, at(9) - .1, 'Mid', r'Este ano, uma\Ncidade inteira\Nme devolveu\Npra ela.', 560)
-E0 = at(9)
+txt(at(4) + .2, at(6) - .1, 'Mid', r'Eu cresci.', 1000)
+txt(at(4) + .8, at(6) - .1, 'Hand', r'(um pouco)', 1150)
+txt(at(6) + .2, at(8) - .1, 'Mid', r'E tomei conta\Nda casa.', 1000)
+txt(at(8) + .2, at(9) - .1, 'Mid', r'Até que, em\Nsetembro, eu sumi\Npor 6 dias.', 1330)
+txt(at(9) + .2, at(9) + 2.4, 'Mid', r'Uma cidade\Ninteira me\Nprocurou.', 1000)
+txt(at(9) + 2.6, at(10) - .1, 'MidPink', r'E me\Nencontrou\Nde novo.', 1000)
+txt(at(10) + .2, at(11) - .1, 'Mid', r'Há 2 anos\Neu ganhei\Numa família.', 1250)
+txt(at(11) + .2, at(12) - .1, 'Mid', r'Este ano, uma\Ncidade inteira\Nme devolveu\Npra ela.', 560)
+E0 = at(12)
 txt(E0 + .1, E0 + END, 'EndBig', r'2 anos\Nde casa.', 800)
 txt(E0 + .5, E0 + END, 'EndSub', r'16/12/2024 → 16/12/2026', 1110)
 txt(E0 + .9, E0 + END, 'Hand', r'obrigada por tudo.', 1270)
@@ -112,6 +118,16 @@ for i, shot in enumerate(SHOTS):
               f"color=c=0x17131F:s=1080x1920:r={FPS}:d={d}[bg];[bg][c]overlay=40:330,format=yuv420p")
         run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{ss}', '-t', f'{d}', '-i', str(src), '-filter_complex', vf,
              '-frames:v', str(n), '-r', str(FPS), '-an', '-c:v', 'libx264', '-crf', '16', str(seg)])
+        segs.append(seg)
+        continue
+    if shot[0] == 'CLIP':  # vídeo em tela cheia (corta para 9:16) com um zoom bem lento
+        _, d, src, ss, (z0, z1) = shot
+        n = int(round(d * FPS))
+        vf = (f"fps={FPS},scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
+              f"scale=2160:3840,zoompan=z='{z0}+({z1}-{z0})*on/{n}':x='(iw-iw/zoom)/2':y='(ih-ih/zoom)/2':d=1:s=1080x1920:fps={FPS},"
+              "eq=saturation=1.05,format=yuv420p")
+        run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{ss}', '-t', f'{d}', '-i', str(src), '-vf', vf,
+             '-frames:v', str(n), '-an', '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', str(seg)])
         segs.append(seg)
         continue
     img, d, (z0, z1), (fx, fy), bw = shot
