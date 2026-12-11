@@ -27,7 +27,7 @@ SHOTS = [
     (C / 'carrossel4/capa.jpg', 3.5, (1.12, 1.02), (0.45, 0.40), False),
     (C / 'carrossel2/natal.jpg', 3.0, (1.00, 1.10), (0.40, 0.45), False),
     (C / '2.jpg', 3.0, (1.05, 1.15), (0.45, 0.45), False),
-    (C / '6.jpg', 3.5, (1.10, 1.00), (0.50, 0.50), True),
+    ('VIDEO', 3.6, R / 'saida/video/video5/05-os-6-dias-parte-3-sem-musica.mp4', 41.3, (40, 456, 1000, 666)),  # câmera de 18/09: ela atravessando a rua
     (C / '7.jpg', 5.0, (1.00, 1.12), (0.55, 0.40), False),
     (C / '1.jpg', 4.5, (1.05, 1.15), (0.40, 0.30), False),
     (R / 'drive/Zoe archives/IMG_8651.JPG', 4.5, (1.15, 1.02), (0.40, 0.55), False),
@@ -55,7 +55,7 @@ txt(at(2) + .2, at(3) - .1, 'Mid', r'16/12/2024:\Neles foram\Nme buscar.', 1050)
 txt(at(3) + .2, at(4) - .1, 'Mid', r'Primeiro Natal\Nem família.', 1250)
 txt(at(4) + .2, at(5) - .1, 'Mid', r'Eu cresci.', 1000)
 txt(at(4) + .8, at(5) - .1, 'Hand', r'(um pouco)', 1150)
-txt(at(5) + .2, at(6) - .1, 'Mid', r'Até que, em\Nsetembro, eu sumi\Npor 6 dias.', 1000)
+txt(at(5) + .2, at(6) - .1, 'Mid', r'Até que, em\Nsetembro, eu sumi\Npor 6 dias.', 1330)
 txt(at(6) + .2, at(6) + 2.4, 'Mid', r'Uma cidade\Ninteira me\Nprocurou.', 1000)
 txt(at(6) + 2.6, at(7) - .1, 'MidPink', r'E me\Nencontrou\Nde novo.', 1000)
 txt(at(7) + .2, at(8) - .1, 'Mid', r'Há 2 anos\Neu ganhei\Numa família.', 1050)
@@ -103,9 +103,19 @@ def run(cmd):
 
 
 segs = []
-for i, (img, d, (z0, z1), (fx, fy), bw) in enumerate(SHOTS):
-    n = int(round(d * FPS))
+for i, shot in enumerate(SHOTS):
     seg = TMP / f's{i:02d}.mp4'
+    if shot[0] == 'VIDEO':  # trecho de vídeo num cartão sobre ink (como na série dos 6 dias)
+        _, d, src, ss, (cx, cy, cw, ch) = shot
+        n = int(round(d * FPS))
+        vf = (f"[0:v]crop={cw}:{ch}:{cx}:{cy},scale=1000:-2,setsar=1[c];"
+              f"color=c=0x17131F:s=1080x1920:r={FPS}:d={d}[bg];[bg][c]overlay=40:330,format=yuv420p")
+        run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{ss}', '-t', f'{d}', '-i', str(src), '-filter_complex', vf,
+             '-frames:v', str(n), '-r', str(FPS), '-an', '-c:v', 'libx264', '-crf', '16', str(seg)])
+        segs.append(seg)
+        continue
+    img, d, (z0, z1), (fx, fy), bw = shot
+    n = int(round(d * FPS))
     z = f"'{z0}+({z1}-{z0})*on/{n}'"
     vf = (f"scale=2160:3840:force_original_aspect_ratio=increase,crop=2160:3840:(iw-2160)*{fx}:(ih-3840)*{fy},"
           f"zoompan=z={z}:x='(iw-iw/zoom)*{fx}':y='(ih-ih/zoom)*{fy}':d=1:s=1080x1920:fps={FPS}"

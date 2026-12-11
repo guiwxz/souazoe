@@ -12,7 +12,7 @@ from scipy.signal import butter, sosfilt
 
 SR = 48000
 BEAT = 60 / 80
-MARKS = {"pulse": 16.5, "busca": 19.5, "volta": 23.0, "end": 40.5}
+MARKS = {"pulse": 16.5, "busca": 19.5, "volta": 23.1, "end": 40.6}
 CHORDS = [  # 1 por compasso (MIDI): Fmaj7, Am7, Dm7, Bbmaj7
     [41, 57, 60, 64, 69], [45, 57, 60, 64, 67], [38, 57, 60, 65, 69], [46, 58, 62, 65, 69]]
 
