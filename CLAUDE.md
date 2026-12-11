@@ -95,7 +95,7 @@ carrossel/    # template padronizado dos carrosséis (versionado)
   fotos_carrossel4.py # fotos do carrossel 4 (dia da adoção + Zoe archives) → img/carrossel4/
   carrossel5.html # carrossel 5 "Dezembro Verde" (CAUSA: abandono e maus-tratos, lei, denúncia, responsabilidade; verde só como acento)
   fotos_carrossel5.py # fotos do carrossel 5 (Zoe archives + dia da adoção) → img/carrossel5/
-  carrossel6.html # carrossel 6 "Animal não é presente surpresa" (21/12, UTILIDADE): visual de embrulho (rosa, fita lilás, etiqueta "Para/De"), diferente do Dezembro Verde
+  carrossel6.html # carrossel 6 "Animal não é presente surpresa" (22/12, UTILIDADE): visual de embrulho (rosa, fita lilás, etiqueta "Para/De"), diferente do Dezembro Verde
   fotos_carrossel6.py # quadros dos vídeos da Zoe em casa (videos/dogos/) → img/carrossel6/
   carrossel3.html # carrossel 3 "5 coisas que a gente faria diferente" (utilidade): capa lilás com a Zoe recortada, cards numerados
   img/          # fotos já recortadas para cada card (1.jpg..9.jpg; as do carrossel 2 em img/carrossel2/)

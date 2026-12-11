@@ -1,4 +1,4 @@
-"""Fotos do carrossel 6 ("Animal não é presente surpresa", 21/12) → carrossel/img/carrossel6/.
+"""Fotos do carrossel 6 ("Animal não é presente surpresa", 22/12) → carrossel/img/carrossel6/.
 Quadros dos vídeos da Zoe em casa (videos/dogos/, baixados da pasta "Family dogos" do Drive). Só recorte.
 Uso: python3 carrossel/fotos_carrossel6.py
 """
