@@ -11,10 +11,16 @@ OUT = RAIZ / 'carrossel' / 'img' / 'carrossel6'
 OUT.mkdir(parents=True, exist_ok=True)
 QUADROS = {
     'capa.jpg': (V / 'v13.mov', 1.0, 'crop=1080:1350:0:470'),           # camiseta do Brasil, trazendo o macaco de pelúcia
-    'colo.jpg': (V / 'v12.mov', 20.0, 'crop=720:560:0:90,scale=1080:-2'),  # no colo, de bandana xadrez
     'sala.jpg': (V / 'v13.mov', 1.8, 'crop=1080:1080:0:600'),           # com o brinquedo, perto dos potes
 }
 for nome, (src, t, vf) in QUADROS.items():
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(t), '-i', str(src), '-frames:v', '1', '-vf', vf,
                     '-q:v', '2', str(OUT / nome)], check=True)
     print(nome)
+
+# card 6: foto (não quadro de vídeo), sentada de bandana xadrez olhando pra câmera (Family dogos › DB63F259…JPG)
+from PIL import Image, ImageOps
+im = ImageOps.exif_transpose(Image.open(V / 'DB63F259-90C2-4967-A8C7-0F76A1F644A6.JPG')).convert('RGB')
+im = im.crop((0, 640, 2160, 2160)).resize((1600, 1126), Image.LANCZOS)
+im.save(OUT / 'escolha.jpg', quality=90)
+print('escolha.jpg', im.size)
