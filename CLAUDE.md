@@ -93,7 +93,7 @@ capa/         # template HTML da capa do Reel 01 v2 (1080x1920, texto dentro do 
   img/capa.jpg  # foto usada na capa
 roteiros/     # roteiros de trabalho (versionado)
   serie-6-dias/   # série de 3 Reels narrados pela Isabela (dias 1-2, 3-5, 6-encontro): roteiro.md, README.md (status e como continuar) + painéis de mídia por episódio
-perdidos/     # artes recebidas de animais desaparecidos ou encontrados (ex.: garibaldi.jpeg, bob.jpeg, thor.jpeg, bola.jpeg, vila-luiza-1..3.jpeg, bidi.jpeg, bidi-print.jpeg, chiquinha-1..2.jpeg, nina.png, martha.png, cadelinha-fugiu.png, cafe.png)
+perdidos/     # artes recebidas de animais desaparecidos ou encontrados (ex.: garibaldi.jpeg, bob.jpeg, thor.jpeg, bola.jpeg, vila-luiza-1..3.jpeg, bidi.jpeg, bidi-print.jpeg, chiquinha-1..2.jpeg, nina.png, martha.png, cadelinha-fugiu.png, cafe.png, panqueca.png)
 templates/    # templates reutilizáveis na identidade da Zoe, sem o nome escrito (versionado)
   fonts/        # Poppins + Caveat compartilhadas pelos templates
   desaparecidos/  # alerta de desaparecido: feed 1080x1350 + Stories 1080x1920 do mesmo index.html
@@ -109,6 +109,8 @@ templates/    # templates reutilizáveis na identidade da Zoe, sem o nome escrit
                   # com sombra rosa, tag centrada, sem nome à mão, contato por telefone
     cafe.html     # variante do cadelinha.html com foto deitada (caso Café, gato): cartão largo, tag à esquerda no feed,
                   # nome à mão no canto de cima à direita da foto (longe do gato), contato por telefone fixo
+    panqueca.html # variante do cafe.html com foto quadrada (caso Panqueca): quadro do vídeo da câmera de segurança num cartão,
+                  # nome à mão no canto de cima à direita, contato por telefone
     bola-encontrada.html # aviso de "encontrada" (Stories + feed): tudo lilás, tag rosa com sombra ink, foto em cartão com sombra rosa,
                   # texto em ink e comentário à mão da Zoe; modelo para os próximos reencontros (destaque "Em casa")
     chiquinha.html # variante com o recorte dela INTEIRO à esquerda, assentado reto na divisa do bloco ink (sem degradê nem nada
@@ -137,6 +139,8 @@ templates/    # templates reutilizáveis na identidade da Zoe, sem o nome escrit
                   # só recorte → img/cadelinha.png
     foto_cafe.py  # foto do Café: 1 das 4 fotos do cartaz (perdidos/cafe.png), deitado de corpo inteiro, EDSR 4x → img/cafe.jpg
                   # (venv com opencv-contrib-python-headless<5: o OpenCV 5 não lê o modelo .pb)
+    foto_panqueca.py # foto da Panqueca: quadro de 10,25 s da gravação de tela do post (perdidos/panqueca.png, o comando
+                  # ffmpeg está na docstring), recortada longe do carro e da placa, EDSR 4x → img/panqueca.jpg
     foto_bidi_encontrado.py # foto do Bidi para o aviso de encontrado, tirada do print do alerta (perdidos/bidi-print.jpeg):
                   # apaga os cantos e o nome à mão (inpaint) → img/bidi-encontrado.jpg
   destaques/      # capas dos destaques do Instagram: 1080x1920, fundo lilás, ícone ink com sombra rosa, sem texto
