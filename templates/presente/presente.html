@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>O presente da Zoe · 2 anos de casa</title>
+<!--
+  Stories do "presente de aniversário" da Zoe (anúncio em 11/12; a ação vale até o dia 16/12, os 2 anos de adoção).
+  Em vez de presente pra ela: divulgar 3 ONGs de confiança e incentivar lar temporário ou doação de qualquer valor.
+  O dinheiro vai DIRETO para a ONG (chave PIX no perfil de cada uma); nunca passa pela conta da Zoe e não se escreve chave na arte.
+  Ordem: 1) abertura  2) as 3 ONGs  3) como ajudar.
+  Render: ./render.sh presente → saida/presente-1.png … presente-3.png
+-->
+<style>
+@font-face{font-family:P;src:url(../fonts/Poppins-SemiBold.ttf);font-weight:600}
+@font-face{font-family:P;src:url(../fonts/Poppins-Bold.ttf);font-weight:700}
+@font-face{font-family:P;src:url(../fonts/Poppins-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:C;src:url(../fonts/Caveat.ttf);font-weight:400 700}
+:root{--ink:#17131F;--cream:#F6F1E9;--lilac:#B9A7F3;--pink:#EC4899;--muted:#6E667A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;font-family:P,sans-serif;-webkit-font-smoothing:antialiased}
+.card{width:1080px;height:1920px;position:relative;overflow:hidden;color:var(--ink);background:var(--lilac)}
+.tag{position:absolute;top:225px;left:84px;background:var(--ink);color:var(--cream);font-weight:800;font-size:36px;letter-spacing:.08em;
+  text-transform:uppercase;padding:14px 22px 13px;box-shadow:8px 8px 0 var(--pink)}
+.h{font-weight:800;letter-spacing:-.02em;line-height:1.02}
+.p{font-weight:600;font-size:44px;line-height:1.3}
+.hand{font-family:C;font-weight:700;line-height:1}
+.pk{color:var(--pink)}
+.zoe{position:absolute;right:-40px;bottom:-40px;width:560px;z-index:1;filter:drop-shadow(16px 16px 0 var(--pink))}
+.gift{position:absolute;filter:drop-shadow(10px 10px 0 var(--pink))}
+
+/* 2 · as ONGs */
+.ong{background:var(--cream);border:5px solid var(--ink);box-shadow:12px 12px 0 var(--ink);padding:34px 40px 36px;margin-bottom:46px}
+.ong .n{display:inline-block;background:var(--pink);color:#fff;font-weight:800;font-size:34px;width:58px;height:58px;line-height:58px;text-align:center;margin-right:18px;vertical-align:middle}
+.ong .at{display:inline-block;vertical-align:middle;font-weight:800;font-size:46px;letter-spacing:-.01em}
+.ong .q{margin-top:16px;font-weight:600;font-size:36px;line-height:1.3;color:var(--muted)}
+
+/* 3 · como ajudar */
+.dark{position:absolute;left:0;right:0;bottom:0;height:1340px;background:var(--ink);color:var(--cream)}
+.item{display:flex;gap:34px;align-items:flex-start;margin-bottom:70px}
+.item .n{flex:none;background:var(--pink);color:#fff;font-weight:800;font-size:52px;width:90px;height:90px;line-height:90px;text-align:center}
+.item .t{font-weight:800;font-size:64px;line-height:1.1}
+.item .d{margin-top:12px;font-weight:600;font-size:42px;line-height:1.3;color:#CFC7DC}
+.alerta{border:5px solid var(--pink);padding:30px 36px;font-weight:700;font-size:40px;line-height:1.3}
+</style>
+</head>
+<body>
+
+<!-- 1 · abertura -->
+<section class="card">
+  <div class="tag">16/12 · 2 anos de casa</div>
+  <!-- caixa de presente no estilo dos destaques -->
+  <svg class="gift" style="top:330px;right:110px" width="250" height="250" viewBox="0 0 100 100" fill="none" stroke="#17131F" stroke-width="6" stroke-linejoin="round">
+    <rect x="14" y="40" width="72" height="50" fill="#F6F1E9"/>
+    <rect x="8" y="26" width="84" height="16" fill="#F6F1E9"/>
+    <path d="M50 26V90"/>
+    <path d="M50 26c-6-14-26-16-24-4 1 5 12 5 24 4zM50 26c6-14 26-16 24-4-1 5-12 5-24 4z" fill="#EC4899"/>
+  </svg>
+  <div class="h" style="position:absolute;top:620px;left:84px;right:84px;font-size:118px">Esse ano eu não quero presente.</div>
+  <div class="p" style="position:absolute;top:1000px;left:84px;width:880px">Quero que você ajude quem ainda <b class="pk">tá esperando uma casa</b>.</div>
+  <div class="hand" style="position:absolute;top:1170px;left:84px;width:520px;font-size:66px;transform:rotate(-3deg)">eu já ganhei a minha.</div>
+  <img class="zoe" src="img/zoe.png" alt="">
+</section>
+
+<!-- 2 · as 3 ONGs -->
+<section class="card">
+  <div class="tag">O meu presente</div>
+  <div class="h" style="position:absolute;top:330px;left:84px;right:84px;font-size:92px">3 ONGs que a gente conhece e confia</div>
+  <div style="position:absolute;top:640px;left:84px;right:96px">
+    <div class="ong"><span class="n">1</span><span class="at">@projetosocialventosdosul</span>
+      <div class="q">Foi onde eu fui adotada, há 2 anos.</div></div>
+    <div class="ong"><span class="n">2</span><span class="at">@pataviralata</span>
+      <div class="q">Minha casa foi lar temporário de 5 cachorrinhos deles antes de mim.</div></div>
+    <div class="ong"><span class="n">3</span><span class="at">@ONG3</span>
+      <div class="q">ONG3_FRASE</div></div>
+  </div>
+  <div class="hand" style="position:absolute;bottom:210px;left:84px;right:84px;font-size:64px;transform:rotate(-2deg)">toca no @ e vai lá conhecer 🐾</div>
+</section>
+
+<!-- 3 · como ajudar -->
+<section class="card">
+  <div class="tag">Como ajudar</div>
+  <div class="h" style="position:absolute;top:340px;left:84px;right:84px;font-size:100px">Qualquer ajuda já é presente.</div>
+  <div class="dark">
+    <div style="position:absolute;top:120px;left:84px;right:84px">
+      <div class="item"><div class="n">1</div><div><div class="t">Seja lar temporário</div>
+        <div class="d">A ONG dá ração, caminha, tapete e potes. Você dá casa e tempo até a adoção.</div></div></div>
+      <div class="item"><div class="n">2</div><div><div class="t">Doe qualquer valor</div>
+        <div class="d">A chave PIX tá no perfil de cada ONG. O dinheiro vai direto pra elas.</div></div></div>
+      <div class="item"><div class="n">3</div><div><div class="t">Não pode agora?</div>
+        <div class="d">Compartilha esse Story. Alguém aí pode.</div></div></div>
+      <div class="alerta">Eu nunca peço dinheiro. Se alguém pedir em meu nome, é golpe.</div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

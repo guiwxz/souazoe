@@ -159,6 +159,9 @@ templates/    # templates reutilizáveis na identidade da Zoe, sem o nome escrit
   contagem/       # Stories da contagem para os 2 anos de casa (7 a 15/12): "Faltam 9 dias" … "Falta 1 dia", número rosa + polaroide
     contagem.html # uma foto antiga por dia (dia da adoção, em ordem) com comentário à mão; as duas últimas são de 2026
     render.sh     # → saida/contagem-1.png (faltam 9, 7/12) … contagem-9.png (falta 1, 15/12)
+  presente/       # Stories do "presente de aniversário" da Zoe (11/12, vale até 16/12): em vez de presente, 3 ONGs de confiança
+    presente.html # (lar temporário ou doação de qualquer valor, PIX só no perfil das ONGs; dinheiro nunca passa pela Zoe)
+    render.sh     # → saida/presente-1..3.png + saida/presente-legendas.txt (marcações)
   etiqueta/       # etiqueta dos saquinhos de petisco (lembrancinha da comemoração da volta da Zoe na creche), 9 x 5 cm, tudo em mm
     index.html    # lilás com a Zoe recortada (sombra rosa), tag "Voltei pra casa!", agradecimento, comentário à mão e caixa ink
                   # com o QR code + @souazoe.pf; o #hash escolhe o modo: #png, #grafica (2 mm de sangria) ou #folha (A4)
