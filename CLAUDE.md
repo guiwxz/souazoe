@@ -141,8 +141,10 @@ templates/    # templates reutilizáveis na identidade da Zoe, sem o nome escrit
     recorte.py    # recorta a Zoe do IMG_7200 (print do Story da creche, em drive/instagram/apresentação␠) com rembg → img/zoe-creche.png
     qr.py         # QR code do Instagram (segno) → img/qr-instagram.svg
   convite/        # convite do aniversário da Zoe na creche (16/12) para mandar pelo WhatsApp: uma arte só, 1080x1350
-    index.html    # lilás com confete, a Zoe recortada (img/zoe-creche.png, o recorte da etiqueta) de chapeuzinho de festa,
-                  # tag "Convite pros aumigos", calendário ink/rosa com a data, "Na creche" e comentário à mão da Zoe
+    index.html    # lilás com confete, a Zoe de laço em pé (img/zoe-laco.png), tag "Convite pros aumigos", calendário ink/rosa
+                  # com a data, "Na creche", caixa "E o presente?" (doação para as ONGs do Story) e comentário à mão da Zoe
+    recorte.py    # recorta a Zoe do print "Dia de kécheee" (drive/creche/dia-de-creche-laco.webp): EDSR 4x + rembg, apaga o
+                  # outro cachorro atrás da cabeça (polígono OUTRO) → img/zoe-laco.png; cache do bruto em drive/creche/
     render.sh     # Chrome headless → saida/convite-aniversario.png
 saida/        # renders finais (versionado), um agrupamento por peça
   carrossel/carrossel1/   # zoe-01..09.png + _preview.jpg (carrossel de apresentação)
