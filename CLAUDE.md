@@ -140,6 +140,10 @@ templates/    # templates reutilizáveis na identidade da Zoe, sem o nome escrit
     render.sh     # Chrome headless → saida/etiqueta-petisco.png (300 dpi), -grafica.pdf (94 x 54 mm) e -a4.pdf (10 por folha, marcas de corte)
     recorte.py    # recorta a Zoe do IMG_7200 (print do Story da creche, em drive/instagram/apresentação␠) com rembg → img/zoe-creche.png
     qr.py         # QR code do Instagram (segno) → img/qr-instagram.svg
+  convite/        # convite do aniversário da Zoe na creche (16/12) para mandar pelo WhatsApp: uma arte só, 1080x1350
+    index.html    # lilás com confete, a Zoe recortada (img/zoe-creche.png, o recorte da etiqueta) de chapeuzinho de festa,
+                  # tag "Convite pros aumigos", calendário ink/rosa com a data, "Na creche" e comentário à mão da Zoe
+    render.sh     # Chrome headless → saida/convite-aniversario.png
 saida/        # renders finais (versionado), um agrupamento por peça
   carrossel/carrossel1/   # zoe-01..09.png + _preview.jpg (carrossel de apresentação)
   video/video1/           # 01-como-encontraram-a-zoe-v2.mp4 + capa-01-v2.png: o Reel 01 PUBLICADO (build_01_v2.py + capa/)

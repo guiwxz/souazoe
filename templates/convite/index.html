@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Convite do aniversário da Zoe</title>
+<!--
+  Convite do aniversário da Zoe na creche (16/12), para mandar pelo WhatsApp aos "aumigos".
+  Uma arte só, 1080x1350, na identidade da Zoe: fundo lilás com confete, a Zoe recortada da foto da creche
+  (img/zoe-creche.png, o mesmo recorte da etiqueta dos petiscos) de chapeuzinho de festa, tag ink com a
+  sombra rosa, o "calendário" com a data e o comentário à mão (Caveat).
+  Uso: ./render.sh → saida/convite-aniversario.png
+-->
+<style>
+@font-face{font-family:P;src:url(../fonts/Poppins-Medium.ttf);font-weight:500}
+@font-face{font-family:P;src:url(../fonts/Poppins-SemiBold.ttf);font-weight:600}
+@font-face{font-family:P;src:url(../fonts/Poppins-Bold.ttf);font-weight:700}
+@font-face{font-family:P;src:url(../fonts/Poppins-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:C;src:url(../fonts/Caveat.ttf);font-weight:400 700}
+:root{--ink:#17131F;--cream:#F6F1E9;--lilac:#B9A7F3;--pink:#EC4899}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;font-family:P,sans-serif;-webkit-font-smoothing:antialiased;color:var(--ink)}
+.arte{width:1080px;height:1350px;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse 65% 55% at 38% 62%,#C9BAF6 0%,var(--lilac) 100%)}
+
+#confete{position:absolute;inset:0}
+#confete i{position:absolute;display:block}
+
+.tag{position:absolute;left:72px;top:72px;z-index:3;background:var(--ink);color:#fff;font-weight:800;
+  font-size:40px;line-height:1;letter-spacing:.06em;text-transform:uppercase;padding:14px 22px 13px;
+  box-shadow:9px 9px 0 var(--pink);white-space:nowrap}
+.h{position:absolute;left:68px;top:162px;z-index:3;font-weight:800;font-size:124px;line-height:.98;letter-spacing:-.035em}
+.h em{font-style:normal;color:#fff;-webkit-text-stroke:0;text-shadow:7px 7px 0 var(--pink)}
+
+/* a Zoe: o peito sai pela borda de baixo; sombra rosa deslocada como a dos ícones */
+.zoe{position:absolute;left:-10px;top:430px;height:960px;z-index:1;filter:drop-shadow(12px 12px 0 var(--pink))}
+.chapeu{position:absolute;z-index:2;left:205px;top:458px;width:180px;transform:rotate(-20deg);transform-origin:50% 100%;overflow:visible}
+
+/* coluna da direita */
+.info{position:absolute;right:66px;top:690px;width:330px;z-index:3}
+.cal{background:var(--ink);color:#fff;box-shadow:12px 12px 0 var(--pink);text-align:center;width:300px}
+.cal .mes{background:var(--pink);font-weight:800;font-size:40px;letter-spacing:.14em;line-height:1;padding:16px 0 13px}
+.cal .dia{font-weight:800;font-size:190px;line-height:1;letter-spacing:-.04em;padding-top:22px}
+.cal .sem{font-weight:700;font-size:34px;letter-spacing:.08em;text-transform:uppercase;color:var(--lilac);padding:2px 0 26px}
+.onde{margin-top:58px;font-weight:800;font-size:56px;line-height:1.02;letter-spacing:-.02em}
+.onde small{display:block;font-weight:600;font-size:30px;letter-spacing:0;margin-top:10px;color:rgba(23,19,31,.72)}
+.mao{position:absolute;left:640px;top:440px;z-index:4;font-family:C;font-weight:700;font-size:60px;line-height:.95;color:#fff;
+  transform:rotate(-6deg);transform-origin:left top;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;
+  text-shadow:0 3px 0 rgba(23,19,31,.5)}
+.arroba{position:absolute;right:66px;bottom:52px;z-index:3;font-weight:800;font-size:30px;letter-spacing:.02em}
+</style>
+</head>
+<body>
+<section class="arte">
+  <div id="confete"></div>
+  <div class="tag">Convite pros aumigos</div>
+  <div class="h">É meu<br><em>aniversário!</em></div>
+
+  <img class="zoe" src="img/zoe-creche.png" alt="">
+  <!-- chapeuzinho de festa: cone ink com listras rosa e pompom creme, sombra rosa deslocada -->
+  <svg class="chapeu" viewBox="0 0 230 300" aria-hidden="true">
+    <defs>
+      <path id="cone" d="M115 30L215 285Q115 312 15 285Z"/>
+      <clipPath id="so-cone"><use href="#cone"/></clipPath>
+    </defs>
+    <use href="#cone" fill="#EC4899" transform="translate(12 12)"/>
+    <use href="#cone" fill="#17131F"/>
+    <g clip-path="url(#so-cone)" stroke="#EC4899" stroke-width="24">
+      <path d="M0 110L230 70M0 190L230 150M0 270L230 230"/>
+    </g>
+    <path d="M15 285Q115 312 215 285" fill="none" stroke="#F6F1E9" stroke-width="20" stroke-linecap="round"/>
+    <circle cx="127" cy="42" r="30" fill="#EC4899"/>
+    <circle cx="115" cy="30" r="30" fill="#F6F1E9" stroke="#17131F" stroke-width="8"/>
+  </svg>
+
+  <div class="info">
+    <div class="cal"><div class="mes">DEZ</div><div class="dia">16</div><div class="sem">quarta-feira</div></div>
+    <div class="onde">Na creche<small>Festa pra mim<br>e pros aumigos</small></div>
+  </div>
+  <div class="mao">aceito presente.<br>de preferência<br>comestível.</div>
+  <div class="arroba">@souazoe.pf</div>
+</section>
+
+<script>
+// confete com posições fixas (semente), atrás de tudo
+let s = 16;
+const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+const cores = ['#EC4899', '#17131F', '#F6F1E9', '#EC4899'];
+const box = document.getElementById('confete');
+// áreas sem confete: os textos da coluna da direita
+const livre = [[620, 400, 1080, 620], [660, 1080, 1080, 1320]];
+for (let i = 0, n = 0; n < 70 && i < 500; i++) {
+  const e = document.createElement('i');
+  const tipo = r(), w = 14 + r() * 14, x = r() * 1080, y = r() * 1350;
+  if (livre.some(([a, b, c, d]) => x > a && x < c && y > b && y < d)) continue;
+  n++;
+  Object.assign(e.style, {
+    left: x + 'px', top: y + 'px', background: cores[n % 4],
+    width: (tipo < .5 ? w : w * .55) + 'px', height: (tipo < .5 ? w * .45 : w * .55) + 'px',
+    borderRadius: tipo < .5 ? '3px' : '50%', transform: `rotate(${r() * 180}deg)`, opacity: .9
+  });
+  box.append(e);
+}
+</script>
+</body>
+</html>
