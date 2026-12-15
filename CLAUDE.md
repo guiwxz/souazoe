@@ -93,7 +93,7 @@ capa/         # template HTML da capa do Reel 01 v2 (1080x1920, texto dentro do 
   img/capa.jpg  # foto usada na capa
 roteiros/     # roteiros de trabalho (versionado)
   serie-6-dias/   # série de 3 Reels narrados pela Isabela (dias 1-2, 3-5, 6-encontro): roteiro.md, README.md (status e como continuar) + painéis de mídia por episódio
-perdidos/     # artes recebidas de animais desaparecidos ou encontrados (ex.: garibaldi.jpeg, bob.jpeg, thor.jpeg, bola.jpeg, vila-luiza-1..3.jpeg, bidi.jpeg, bidi-print.jpeg, chiquinha-1..2.jpeg, nina.png, martha.png, cadelinha-fugiu.png, cafe.png, panqueca.png)
+perdidos/     # artes recebidas de animais desaparecidos ou encontrados (ex.: garibaldi.jpeg, bob.jpeg, thor.jpeg, bola.jpeg, vila-luiza-1..3.jpeg, bidi.jpeg, bidi-print.jpeg, chiquinha-1..2.jpeg, nina.png, martha.png, cadelinha-fugiu.png, cafe.png, panqueca.png, meninos.png)
 templates/    # templates reutilizáveis na identidade da Zoe, sem o nome escrito (versionado)
   fonts/        # Poppins + Caveat compartilhadas pelos templates
   desaparecidos/  # alerta de desaparecido: feed 1080x1350 + Stories 1080x1920 do mesmo index.html
@@ -123,6 +123,8 @@ templates/    # templates reutilizáveis na identidade da Zoe, sem o nome escrit
                   # anel rosa na marca de identificação ligado a um detalhe ampliado em círculo; modelo para os próximos (destaque "Perdidos")
     encontrado-martha.html # aviso de cachorra ENCONTRADA no modelo do encontrado-vila-luiza.html, com nome conhecido (faixinha rosa):
                   # anel no laço, detalhe com o "MARTHA", polaroide quase quadrada (--ar = proporção da foto)
+    encontrado-meninos.html # aviso de cachorros ENCONTRADOS (dois juntos numa foto) no modelo do encontrado-vila-luiza.html,
+                  # sem o anel e o detalhe: polaroide maior e centrada ("vocês nos conhecem?"), as marcas de cada um no texto
     bidi-encontrado.html # aviso de "encontrado" do Bidi no modelo do bola-encontrada.html, adaptado a uma foto em pé
                   # (cartão centrado e mais estreito via --fw, cortado embaixo com aspect-ratio)
     recorte.py    # recorta os cães da arte recebida (rembg + opencv num venv temporário) → img/
@@ -134,6 +136,7 @@ templates/    # templates reutilizáveis na identidade da Zoe, sem o nome escrit
     foto_vila_luiza.py # fotos do cachorro da Vila Luiza tiradas dos prints (sem a interface do Instagram) → img/vila-luiza.jpg e -olho.jpg
     foto_martha.py # fotos da Martha tiradas do print do post do @cademeupetpf_ (perdidos/martha.png): a principal acima da
                   # segunda foto colada na arte e o detalhe da faixa de dentro do círculo da arte → img/martha.jpg e -faixa.jpg
+    foto_meninos.py # foto dos dois cachorros do post do @cademeupetpf_ (perdidos/meninos.png), só recorte → img/meninos.jpg
     foto_bidi.py  # foto do Bidi tirada de dentro da moldura azul da arte, só recorte (sem retoque) → img/bidi.png
     foto_cadelinha.py # foto da cadelinha tirada de dentro da moldura vermelha da arte (perdidos/cadelinha-fugiu.png),
                   # só recorte → img/cadelinha.png
