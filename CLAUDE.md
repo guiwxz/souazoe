@@ -93,7 +93,7 @@ capa/         # template HTML da capa do Reel 01 v2 (1080x1920, texto dentro do 
   img/capa.jpg  # foto usada na capa
 roteiros/     # roteiros de trabalho (versionado)
   serie-6-dias/   # série de 3 Reels narrados pela Isabela (dias 1-2, 3-5, 6-encontro): roteiro.md, README.md (status e como continuar) + painéis de mídia por episódio
-perdidos/     # artes recebidas de animais desaparecidos ou encontrados (ex.: garibaldi.jpeg, bob.jpeg, thor.jpeg, bola.jpeg, vila-luiza-1..3.jpeg, bidi.jpeg, bidi-print.jpeg, chiquinha-1..2.jpeg, nina.png, martha.png, cadelinha-fugiu.png, cafe.png, panqueca.png, meninos.png, caramelo.png + caramelo-legenda.png, senhora-story.png + senhora-1..3.jpg)
+perdidos/     # artes recebidas de animais desaparecidos ou encontrados (ex.: garibaldi.jpeg, bob.jpeg, thor.jpeg, bola.jpeg, vila-luiza-1..3.jpeg, bidi.jpeg, bidi-print.jpeg, chiquinha-1..2.jpeg, nina.png, martha.png, cadelinha-fugiu.png, cafe.png, panqueca.png, meninos.png, caramelo.png + caramelo-legenda.png, senhora-story.png + senhora-1..3.jpg, whisky.png + whisky.jpg)
 templates/    # templates reutilizáveis na identidade da Zoe, sem o nome escrito (versionado)
   fonts/        # Poppins + Caveat compartilhadas pelos templates
   desaparecidos/  # alerta de desaparecido: feed 1080x1350 + Stories 1080x1920 do mesmo index.html
@@ -115,6 +115,8 @@ templates/    # templates reutilizáveis na identidade da Zoe, sem o nome escrit
                   # no lilás à direita, título com o último lugar em que foi visto, contato por WhatsApp
     senhora.html  # variante do caramelo.html (caso "Senhora", filhote): cartão à esquerda, nome e nota à mão no lilás
                   # ("ainda não atende pelo nome"), título com o último lugar em que foi vista, contato por telefone
+    whisky.html   # variante do caramelo.html (caso Whisky): cartão à esquerda, nome e "paga-se recompensa!" à mão no lilás,
+                  # título com o bairro em que sumiu, contato por WhatsApp
     bola-encontrada.html # aviso de "encontrada" (Stories + feed): tudo lilás, tag rosa com sombra ink, foto em cartão com sombra rosa,
                   # texto em ink e comentário à mão da Zoe; modelo para os próximos reencontros (destaque "Em casa")
     chiquinha.html # variante com o recorte dela INTEIRO à esquerda, assentado reto na divisa do bloco ink (sem degradê nem nada
@@ -151,6 +153,7 @@ templates/    # templates reutilizáveis na identidade da Zoe, sem o nome escrit
     foto_caramelo.py # foto do Caramelo tirada da arte (perdidos/caramelo.png): apaga só os quadros e letras da arte que ficam
                   # sobre a parede ao lado dele (inpaint, nada do cachorro) → img/caramelo.jpg
     foto_senhora.py # foto da "Senhora": recorte da foto original dela sentada (perdidos/senhora-2.jpg), sem retoque → img/senhora.jpg
+    foto_whisky.py # foto do Whisky: recorte da foto original dele no carro (perdidos/whisky.jpg), sem retoque → img/whisky.jpg
     foto_bidi_encontrado.py # foto do Bidi para o aviso de encontrado, tirada do print do alerta (perdidos/bidi-print.jpeg):
                   # apaga os cantos e o nome à mão (inpaint) → img/bidi-encontrado.jpg
   destaques/      # capas dos destaques do Instagram: 1080x1920, fundo lilás, ícone ink com sombra rosa, sem texto
