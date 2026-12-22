@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Carrossel 7 · Hipertermia</title>
+<style>
+@font-face{font-family:P;src:url(fonts/Poppins-Regular.ttf);font-weight:400}
+@font-face{font-family:P;src:url(fonts/Poppins-Medium.ttf);font-weight:500}
+@font-face{font-family:P;src:url(fonts/Poppins-SemiBold.ttf);font-weight:600}
+@font-face{font-family:P;src:url(fonts/Poppins-Bold.ttf);font-weight:700}
+@font-face{font-family:P;src:url(fonts/Poppins-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:C;src:url(fonts/Caveat.ttf);font-weight:400 700}
+
+:root{
+  --ink:#17131F; --cream:#F6F1E9; --lilac:#B9A7F3; --pink:#EC4899; --muted:#6E667A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;font-family:P,sans-serif;-webkit-font-smoothing:antialiased}
+
+.card{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--cream);color:var(--ink)}
+.card.dark{background:var(--ink);color:var(--cream)}
+
+/* barra de progresso do carrossel */
+.bar{position:absolute;top:44px;left:72px;right:72px;display:flex;gap:10px;z-index:5}
+.bar i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.35)}
+.bar i.on{background:#fff}
+
+.tag{position:absolute;top:76px;left:72px;z-index:5;font-weight:700;font-size:26px;letter-spacing:.14em;text-transform:uppercase;color:#fff;
+  text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.tag b{color:var(--lilac)}
+
+/* layout A: foto inteira + texto sobre degradê */
+.full img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.full::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(15,11,20,.45) 0%,rgba(15,11,20,0) 22%,rgba(15,11,20,0) 42%,rgba(15,11,20,.88) 78%,rgba(15,11,20,.96) 100%)}
+.full .txt{position:absolute;left:72px;right:72px;bottom:96px;z-index:3;color:#fff}
+
+/* layout B: foto em cima, painel de texto embaixo */
+.split img{position:absolute;top:0;left:0;width:100%;height:var(--ph,760px);object-fit:cover}
+.split::before{content:"";position:absolute;top:0;left:0;right:0;height:260px;z-index:1;
+  background:linear-gradient(180deg,rgba(15,11,20,.55),rgba(15,11,20,0))}
+.split .txt{position:absolute;left:72px;right:72px;top:calc(var(--ph,760px) + 56px);bottom:80px;z-index:3;display:flex;flex-direction:column;justify-content:center}
+
+/* tipografia */
+.h{font-weight:800;font-size:84px;line-height:1.02;letter-spacing:-.025em}
+.h2{font-weight:800;font-size:62px;line-height:1.06;letter-spacing:-.02em}
+.p{font-weight:500;font-size:40px;line-height:1.3;letter-spacing:-.005em}
+.p.s{font-size:36px}
+.lead{font-weight:400;font-size:40px;line-height:1.3;opacity:.92}
+.hand{font-family:C;font-weight:700;font-size:62px;line-height:1;color:var(--pink);transform:rotate(-2deg);transform-origin:left}
+.full .hand{color:var(--lilac)}
+.sp{height:28px}.sp2{height:44px}
+.hl{color:var(--pink)} .full .hl, .dark .hl{color:var(--lilac)}
+.mk{background:linear-gradient(transparent 58%,rgba(185,167,243,.55) 58%);padding:0 .06em}
+.dark .mk{background:linear-gradient(transparent 60%,rgba(236,72,153,.55) 60%)}
+
+.swipe{position:absolute;right:72px;bottom:100px;z-index:4;font-weight:600;font-size:26px;letter-spacing:.12em;text-transform:uppercase;color:#fff;opacity:.85}
+.foot{position:absolute;left:72px;right:72px;bottom:56px;z-index:4;display:flex;justify-content:space-between;font-weight:600;font-size:24px;letter-spacing:.12em;text-transform:uppercase;opacity:.55}
+
+/* card 6: estética documental */
+.doc img{filter:grayscale(1) contrast(1.1) brightness(.9)}
+.rec{position:absolute;top:118px;right:72px;z-index:5;display:flex;align-items:center;gap:12px;color:#fff;font-weight:700;font-size:26px;letter-spacing:.12em}
+.rec::before{content:"";width:18px;height:18px;border-radius:50%;background:#FF3B3B}
+.big6{font-weight:800;font-size:150px;line-height:.9;letter-spacing:-.04em;color:var(--lilac)}
+
+/* card 5: cartaz */
+.poster img{filter:none}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chips span{font-weight:600;font-size:28px;padding:10px 22px;border-radius:40px;border:2px solid rgba(246,241,233,.35)}
+
+/* card 9: chamada para seguir */
+.follow{display:flex;align-items:center;gap:22px;padding:18px 18px 18px 18px;border-radius:28px;background:rgba(246,241,233,.12);border:2px solid rgba(246,241,233,.22);backdrop-filter:blur(8px)}
+.follow .av{width:92px;height:92px;border-radius:50%;object-fit:cover;position:static;border:3px solid var(--lilac)}
+.follow .nm{flex:1;font-weight:700;font-size:34px;line-height:1.15}
+.follow .nm small{display:block;font-weight:500;font-size:24px;opacity:.7;letter-spacing:.02em}
+.follow .bt{font-weight:700;font-size:32px;padding:18px 40px;border-radius:18px;background:var(--pink);color:#fff}
+.list{font-weight:500;font-size:36px;line-height:1.45;opacity:.9}
+.list b{color:var(--lilac);font-weight:700;margin-right:12px}
+
+
+/* carrossel 7 · Hipertermia: o amarelo-sol só como acento (tag e marca-texto), o resto na identidade da Zoe */
+:root{--sun:#FFB020}
+.sol{display:inline-block;background:var(--sun);color:var(--ink);font-weight:800;font-size:28px;letter-spacing:.1em;text-transform:uppercase;padding:12px 20px 11px;box-shadow:8px 8px 0 var(--pink)}
+.mks{background:linear-gradient(transparent 58%,rgba(255,176,32,.6) 58%);padding:0 .06em}
+.dark .mks{background:linear-gradient(transparent 60%,rgba(255,176,32,.55) 60%)}
+.hls{color:var(--sun)}
+.item .txt{position:absolute;left:72px;right:72px;top:150px;bottom:110px;display:flex;flex-direction:column;justify-content:center}
+.item .h2{font-size:72px}
+.item .p{margin-top:30px}
+.item .hand{margin-top:40px}
+.cream-bar .bar i{background:rgba(23,19,31,.18)} .cream-bar .bar i.on{background:var(--ink)}
+.pinkcard{background:var(--pink);color:#fff}
+.pinkcard .bar i{background:rgba(23,19,31,.25)} .pinkcard .bar i.on{background:var(--ink)}
+.serie{position:absolute;left:72px;bottom:56px;font-weight:700;font-size:24px;letter-spacing:.12em;text-transform:uppercase;opacity:.45}
+.lst{margin-top:34px;display:flex;flex-direction:column;gap:20px}
+.lst div{display:flex;gap:22px;align-items:baseline;font-weight:600;font-size:38px;line-height:1.25}
+.lst b{flex:none;width:46px;height:46px;border-radius:50%;background:var(--pink);color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;transform:translateY(6px)}
+.dark .lst b{background:var(--lilac);color:var(--ink)}
+.lst small{display:block;font-weight:500;font-size:30px;opacity:.7;margin-top:4px}
+.temps{margin-top:36px;display:flex;flex-direction:column;gap:14px}
+.temps div{display:flex;align-items:center;gap:26px;padding:18px 26px;border-radius:20px;background:rgba(246,241,233,.08);border:2px solid rgba(246,241,233,.18)}
+.temps b{flex:none;width:250px;font-weight:800;font-size:52px;letter-spacing:-.02em}
+.temps span{font-weight:600;font-size:34px;line-height:1.2}
+.alerta{margin-top:34px;padding:24px 28px;border-radius:22px;background:var(--ink);color:var(--cream);font-weight:600;font-size:32px;line-height:1.3}
+.alerta b{color:var(--sun)}
+.chips{margin-top:34px;display:flex;flex-wrap:wrap;gap:14px}
+.chips span{font-weight:600;font-size:32px;padding:14px 26px;border-radius:40px;border:2px solid rgba(246,241,233,.35)}
+.mao{font-weight:800;font-size:190px;line-height:.9;letter-spacing:-.04em;color:var(--pink)}
+</style>
+</head>
+<body>
+
+<!-- 1 · CAPA -->
+<section class="card full">
+  <img src="img/carrossel7/capa.jpg" alt="" style="object-position:50% 30%">
+  <div class="bar"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="txt">
+    <div class="sol">Verão</div>
+    <div class="sp2"></div>
+    <div class="h" style="font-size:80px">Calor demais é perigoso pra cães e gatos.</div>
+    <div class="sp"></div>
+    <div class="lead">Hipertermia: o que é, os sinais e o que fazer.</div>
+    <div class="sp2"></div>
+    <div class="hand">eu não suo. eu derreto.</div>
+  </div>
+  <div class="swipe">Arrasta →</div>
+</section>
+
+<!-- 2 · POR QUE -->
+<section class="card item dark">
+  <div class="bar"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="txt">
+    <div class="h2">A gente quase <span class="mks">não sua.</span></div>
+    <div class="p" style="opacity:.9">Cães e gatos só suam pelas almofadinhas das patas. Pra esfriar, a gente ofega. E isso tem limite.</div>
+    <div class="p s" style="opacity:.9">Quando o corpo esquenta mais rápido do que consegue esfriar, é <b class="hls">hipertermia</b>.</div>
+    <div class="temps">
+      <div><b>38 a 39 °C</b><span>temperatura normal</span></div>
+      <div><b>40 °C</b><span>alerta: já passou do normal</span></div>
+      <div style="border-color:var(--pink);background:rgba(236,72,153,.18)"><b style="color:var(--pink)">41 °C</b><span>emergência: pode afetar os órgãos</span></div>
+    </div>
+  </div>
+  <div class="serie">Calor · Zoe</div>
+</section>
+
+<!-- 3 · SINAIS -->
+<section class="card item cream-bar">
+  <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="txt">
+    <div class="h2">Sinais de <span class="mks">alerta</span></div>
+    <div class="lst">
+      <div><b>1</b>Respiração ofegante que não para</div>
+      <div><b>2</b>Língua e gengiva muito vermelhas ou arroxeadas</div>
+      <div><b>3</b>Muita baba, grossa</div>
+      <div><b>4</b>Fraqueza, cambaleando, deitado sem reagir</div>
+      <div><b>5</b>Vômito ou diarreia</div>
+    </div>
+    <div class="hand">gato respirando de boca aberta já é alarme.</div>
+  </div>
+  <div class="serie">Calor · Zoe</div>
+</section>
+
+<!-- 4 · PRIMEIROS SOCORROS -->
+<section class="card item pinkcard">
+  <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="txt">
+    <div class="h2">Viu os sinais? Aja rápido.</div>
+    <div class="lst">
+      <div><b style="background:var(--ink)">1</b>Leve pra sombra, num lugar fresco e ventilado</div>
+      <div><b style="background:var(--ink)">2</b><span>Molhe com água fresca<small style="opacity:.9">barriga, axilas e patas</small></span></div>
+      <div><b style="background:var(--ink)">3</b>Ofereça água, sem forçar</div>
+      <div><b style="background:var(--ink)">4</b>Vá ao veterinário, mesmo que pareça melhor</div>
+    </div>
+    <div class="alerta"><b>Não use</b> gelo nem água gelada, e não cubra com toalha molhada: isso prende o calor.</div>
+  </div>
+  <div class="serie" style="color:var(--ink)">Calor · Zoe</div>
+</section>
+
+<!-- 5 · QUEM SOFRE MAIS -->
+<section class="card item dark">
+  <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  <div class="txt">
+    <div class="h2">Quem sofre <span class="mks">mais</span></div>
+    <div class="chips">
+      <span>Focinho curto: pug, buldogue, shih-tzu, gato persa</span>
+      <span>Filhotes</span><span>Idosos</span><span>Acima do peso</span>
+      <span>Doença do coração ou respiratória</span>
+      <span>Pelo escuro ou grosso</span>
+    </div>
+    <div class="hand" style="color:var(--lilac)">eu sou pretinha. no sol, esquento rapidinho.</div>
+  </div>
+  <div class="serie">Calor · Zoe</div>
+</section>
+
+<!-- 6 · CARRO -->
+<section class="card item cream-bar">
+  <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="txt">
+    <div class="h" style="font-size:100px">Carro fechado:<br><span class="hl">nunca.</span></div>
+    <div class="p">Nem "só 5 minutinhos". Nem com a janela aberta.</div>
+    <div class="p s" style="color:var(--muted)">No sol, o carro vira um forno em poucos minutos. Vale também pra caixa de transporte no sol.</div>
+    <div class="hand">eu prefiro esperar em casa.</div>
+  </div>
+  <div class="serie">Calor · Zoe</div>
+</section>
+
+<!-- 7 · TESTE DA MÃO -->
+<section class="card item dark">
+  <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+  <div class="txt">
+    <div class="h2">O teste da mão</div>
+    <div class="mao" style="margin-top:30px">5 s</div>
+    <div class="p" style="opacity:.92">Encoste a mão no asfalto por 5 segundos. Se você não aguenta, a pata também não.</div>
+    <div class="p s" style="opacity:.8">Asfalto e calçada quentes queimam as almofadinhas. Passeio só cedinho ou no fim do dia.</div>
+    <div class="hand" style="color:var(--lilac)">minhas patas agradecem.</div>
+  </div>
+  <div class="serie">Calor · Zoe</div>
+</section>
+
+<!-- 8 · EM CASA -->
+<section class="card split" style="--ph:560px">
+  <img src="img/carrossel7/sofa.jpg" alt="" style="object-position:50% 45%">
+  <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+  <div class="txt" style="top:600px">
+    <div class="h2">No verão, aqui em casa</div>
+    <div class="lst" style="margin-top:26px">
+      <div><b>✓</b>Água fresca sempre, em mais de um lugar</div>
+      <div><b>✓</b>Sombra e cantinho ventilado</div>
+      <div><b>✓</b>Brincadeira e corrida só nas horas frescas</div>
+      <div><b>✓</b>Petisco gelado: tapete de lambida congelado</div>
+    </div>
+    <div class="hand" style="margin-top:30px">e pros gatos, fonte de água ajuda.</div>
+  </div>
+</section>
+
+<!-- 9 · SALVA E SEGUE -->
+<section class="card split dark" style="--ph:620px">
+  <img src="img/carrossel7/fresquinho.jpg" alt="" style="object-position:50% 50%">
+  <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+  <div class="txt" style="top:660px;bottom:60px">
+    <div class="h2">Salva e manda pra quem tem pet.</div>
+    <div class="sp"></div>
+    <div class="p s" style="opacity:.85">Na dúvida, sempre o veterinário.</div>
+    <div class="sp2"></div>
+    <div class="follow">
+      <img class="av" src="img/1.jpg" alt="" style="object-position:30% 30%">
+      <div class="nm">Zoe | Causas Animais<small>Passo Fundo/RS</small></div>
+      <div class="bt">Seguir</div>
+    </div>
+    <div class="sp2"></div>
+    <div class="hand" style="font-size:54px;color:var(--lilac)">eu fico aqui, no fresquinho.</div>
+  </div>
+</section>
+
+</body>
+</html>
