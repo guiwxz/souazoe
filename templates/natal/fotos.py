@@ -8,21 +8,21 @@ from PIL import Image, ImageOps
 RAIZ = Path(__file__).resolve().parents[2]
 AR = RAIZ / 'drive' / 'Zoe archives'
 OUT = Path(__file__).resolve().parent / 'img'
-FOTOS = {  # nome: (arquivo, centro x do recorte 9:16 em px da foto original; None = foto inteira em 1080x1440, presa embaixo do Story)
-    'janela.jpg': ('IMG_0231.jpg', None),   # 1 · sentada na janela com as luzinhas
-    'arvore.jpg': ('IMG_0094.jpg', None),   # 2 · ao lado da árvore com o kit de Natal
-    'almofada.jpg': ('IMG_0259.jpg', 1610), # 3 · feliz na almofada de arvorezinhas
+FOTOS = {  # nome: (arquivo, modo, parâmetro)
+    # 'baixo': foto inteira na largura, sem os N px de cima (teto/janela), presa no pé do Story → a Zoe fica longe do texto
+    'janela.jpg': ('IMG_0231.jpg', 'baixo', 420),   # 1 · sentada na janela com as luzinhas
+    'arvore.jpg': ('IMG_0094.jpg', 'baixo', 420),   # 2 · ao lado da árvore com o kit de Natal
+    # 'quadro': recorte (x0, y0, x1, y1) para a polaroide do Story 3
+    'almofada.jpg': ('IMG_0259.jpg', 'quadro', (300, 900, 3024, 3624)),  # 3 · feliz na almofada de arvorezinhas
 }
 OUT.mkdir(exist_ok=True)
-for nome, (src, cx) in FOTOS.items():
+for nome, (src, modo, arg) in FOTOS.items():
     im = ImageOps.exif_transpose(Image.open(AR / src)).convert('RGB')
     w, h = im.size
-    if cx is None:
-        im.resize((1080, 1440), Image.LANCZOS).save(OUT / nome, quality=90)
-        print(nome, 'inteira')
-        continue
-    cw = round(h * 9 / 16)
-    x0 = min(max(cx - cw // 2, 0), w - cw)
-    im = im.crop((x0, 0, x0 + cw, h)).resize((1080, 1920), Image.LANCZOS)
+    if modo == 'baixo':
+        im = im.crop((0, arg, w, h))
+        im = im.resize((1080, round(1080 * (h - arg) / w)), Image.LANCZOS)
+    else:
+        im = im.crop(arg).resize((900, 900), Image.LANCZOS)
     im.save(OUT / nome, quality=90)
-    print(nome, x0)
+    print(nome, im.size)
