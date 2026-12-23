@@ -167,6 +167,10 @@ templates/    # templates reutilizáveis na identidade da Zoe, sem o nome escrit
   presente/       # Stories do "presente de aniversário" da Zoe (11/12, vale até 16/12): em vez de presente, 3 ONGs de confiança
     presente.html # (lar temporário ou doação de qualquer valor, PIX só no perfil das ONGs; dinheiro nunca passa pela Zoe)
     render.sh     # → saida/presente-1..3.png + saida/presente-legendas.txt (marcações)
+  natal/          # Stories "O Natal da Zoe" (véspera, 24/12): fotos reais de dez/2026 em tela cheia com degradê ink no alto,
+    natal.html    # tag lilás com sombra rosa; 1) 3º Natal em casa 2) quase longe de casa 3) Feliz Natal + faixa para a figurinha de pergunta
+    fotos.py      # Zoe archives (HEIC → jpg) → img/ (1 e 2: foto inteira 1080x1440 presa embaixo; 3: recorte 9:16)
+    render.sh     # → saida/natal-1..3.png + saida/natal-legendas.txt (guia de postagem)
   etiqueta/       # etiqueta dos saquinhos de petisco (lembrancinha da comemoração da volta da Zoe na creche), 9 x 5 cm, tudo em mm
     index.html    # lilás com a Zoe recortada (sombra rosa), tag "Voltei pra casa!", agradecimento, comentário à mão e caixa ink
                   # com o QR code + @souazoe.pf; o #hash escolhe o modo: #png, #grafica (2 mm de sangria) ou #folha (A4)
