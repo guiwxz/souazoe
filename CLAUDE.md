@@ -118,7 +118,7 @@ templates/    # templates reutilizáveis na identidade da Zoe, sem o nome escrit
     whisky.html   # variante do caramelo.html (caso Whisky): cartão à esquerda, nome e "paga-se recompensa!" à mão no lilás,
                   # título com o bairro em que sumiu, contato por WhatsApp
     leko.html     # variante do panqueca.html (caso Leko): foto quase quadrada num cartão, nome à mão no canto de cima à direita,
-                  # título com o lugar em que fugiu, contato por telefone; só o Story
+                  # título com o lugar em que fugiu, contato por telefone
     bola-encontrada.html # aviso de "encontrada" (Stories + feed): tudo lilás, tag rosa com sombra ink, foto em cartão com sombra rosa,
                   # texto em ink e comentário à mão da Zoe; modelo para os próximos reencontros (destaque "Em casa")
     chiquinha.html # variante com o recorte dela INTEIRO à esquerda, assentado reto na divisa do bloco ink (sem degradê nem nada
