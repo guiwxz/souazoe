@@ -86,6 +86,7 @@ editor/       # pipeline dos Reels em ffmpeg
   trilha_06.py  # trilha do Reel 06 (80 BPM, piano + pad; só pad no flash da busca, abre no reencontro) → audios/trilha-06.wav
   build_07.py   # Reel 07 "Minha mãe com medo de pedir paz no ano novo e eu sumir de novo" (31/12, humor): ~7,6 s do videos/IMG_0525.mov
                 # (close na Zoe com a Isa e a câmera se afasta) + headline em caixas creme com sombra rosa, no peito dela (fora dos rostos) → saida/video/video7/
+  capa_07.py    # capa do Reel 07 (padrão da capa_02): o olhar de lado dela no close + "Minha mãe com medo de pedir paz no ano novo" → saida/video/video7/capa-07.png
   mapa.py       # mapas 1080x1920 com as ruas reais de Passo Fundo (OpenStreetMap, cache em videos/osm-passo-fundo.json) na identidade da Zoe, via Chrome headless (ex.: python editor/mapa.py ep1; ep2 e ep2-camadas para o Reel 04; ep3 e ep3-camadas para o Reel 05)
   fonts/        # Poppins + Caveat
 carrossel/    # template padronizado dos carrosséis (versionado)
@@ -194,7 +195,7 @@ saida/        # renders finais (versionado), um agrupamento por peça
   video/video2/           # 02-tchau-cartaz.mp4 (+ -sem-musica.mp4, para usar áudio em alta no app) + capa-02.png + legendas-02.ass
   video/video4/           # 04-os-6-dias-parte-2.mp4 (+ -sem-musica.mp4) + legendas-04.ass + capa-04.png + legenda-04.txt (Instagram e TikTok)
   video/video6/           # 06-2-anos-de-zoe.mp4 (+ -sem-musica.mp4) + legendas-06.ass + capa-06.png + legenda-06.txt (Instagram e TikTok)
-  video/video7/           # 07-medo-de-pedir-paz.mp4 (+ -sem-audio.mp4) + legenda-07.txt (Instagram e TikTok)
+  video/video7/           # 07-medo-de-pedir-paz.mp4 (+ -sem-audio.mp4) + capa-07.png + legenda-07.txt (Instagram e TikTok)
   video/video5/           # 05-os-6-dias-parte-3.mp4 (+ -sem-musica.mp4) + legendas-05.ass + capa-05.png + legenda-05.txt (Instagram e TikTok)
 ```
 
