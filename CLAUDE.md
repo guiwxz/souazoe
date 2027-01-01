@@ -93,7 +93,7 @@ capa/         # template HTML da capa do Reel 01 v2 (1080x1920, texto dentro do 
   img/capa.jpg  # foto usada na capa
 roteiros/     # roteiros de trabalho (versionado)
   serie-6-dias/   # série de 3 Reels narrados pela Isabela (dias 1-2, 3-5, 6-encontro): roteiro.md, README.md (status e como continuar) + painéis de mídia por episódio
-perdidos/     # artes recebidas de animais desaparecidos ou encontrados (ex.: garibaldi.jpeg, bob.jpeg, thor.jpeg, bola.jpeg, vila-luiza-1..3.jpeg, bidi.jpeg, bidi-print.jpeg, chiquinha-1..2.jpeg, nina.png, martha.png, cadelinha-fugiu.png, cafe.png, panqueca.png, meninos.png, caramelo.png + caramelo-legenda.png, senhora-story.png + senhora-1..3.jpg + senhora-encontrada.png, whisky.png + whisky.jpg, gato-sao-luiz.png, leko-1..3.jpeg)
+perdidos/     # artes recebidas de animais desaparecidos ou encontrados (ex.: garibaldi.jpeg, bob.jpeg, thor.jpeg, bola.jpeg, vila-luiza-1..3.jpeg, bidi.jpeg, bidi-print.jpeg, chiquinha-1..2.jpeg, nina.png, martha.png, cadelinha-fugiu.png, cafe.png, panqueca.png, meninos.png, caramelo.png + caramelo-legenda.png, senhora-story.png + senhora-1..3.jpg + senhora-encontrada.png, whisky.png + whisky.jpg, gato-sao-luiz.png, leko-1..3.jpeg, zaffari-annes.jpeg)
 templates/    # templates reutilizáveis na identidade da Zoe, sem o nome escrito (versionado)
   fonts/        # Poppins + Caveat compartilhadas pelos templates
   desaparecidos/  # alerta de desaparecido: feed 1080x1350 + Stories 1080x1920 do mesmo index.html
@@ -135,6 +135,8 @@ templates/    # templates reutilizáveis na identidade da Zoe, sem o nome escrit
                   # sem o anel e o detalhe: polaroide maior e centrada ("vocês nos conhecem?"), as marcas de cada um no texto
     encontrado-gato-sao-luiz.html # aviso de GATO ENCONTRADO (São Luiz Gonzaga, tem microchip sem cadastro) no modelo do
                   # encontrado-meninos.html: polaroide em pé, centrada, sem anel; só o Story
+    encontrado-zaffari-annes.html # aviso de CACHORRO PERDIDO sem tutor conhecido (perto do Zaffari do Annes, de cone e roupinha)
+                  # no modelo do encontrado-gato-sao-luiz.html: polaroide larga e centrada, sem anel
     bidi-encontrado.html # aviso de "encontrado" do Bidi no modelo do bola-encontrada.html, adaptado a uma foto em pé
                   # (cartão centrado e mais estreito via --fw, cortado embaixo com aspect-ratio)
     senhora-encontrada.html # aviso de "encontrada" da "Senhora" no modelo do bidi-encontrado.html, com a foto do alerta INTEIRA
@@ -163,6 +165,8 @@ templates/    # templates reutilizáveis na identidade da Zoe, sem o nome escrit
     foto_gato_sao_luiz.py # foto do gato da São Luiz Gonzaga tirada do print do Story (perdidos/gato-sao-luiz.png), entre a borda
                   # da foto e a caixa de texto, só recorte → img/gato-sao-luiz.jpg
     foto_leko.py  # foto do Leko: recorte da foto 2/3 do post (perdidos/leko-2.jpeg), sem a arte por cima, sem retoque → img/leko.jpg
+    foto_zaffari_annes.py # foto do cachorro perto do Zaffari do Annes (perdidos/zaffari-annes.jpeg): só o recorte em volta
+                  # dele, sem a fachada do prédio, sem retoque → img/zaffari-annes.jpg
     foto_bidi_encontrado.py # foto do Bidi para o aviso de encontrado, tirada do print do alerta (perdidos/bidi-print.jpeg):
                   # apaga os cantos e o nome à mão (inpaint) → img/bidi-encontrado.jpg
   destaques/      # capas dos destaques do Instagram: 1080x1920, fundo lilás, ícone ink com sombra rosa, sem texto
